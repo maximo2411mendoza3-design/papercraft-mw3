@@ -333,6 +333,30 @@ function Build-ModelPage {
   }
   if ($imageUrls.Count -eq 0) { throw "La publicación '$name' no tiene una imagen principal accesible." }
 
+  $pepakuraMarkup = ''
+  if ($model.includePepakuraInSeo) {
+    $pepakuraImagesMarkup = New-Object System.Collections.Generic.List[string]
+    $pepakuraImageNumber = 0
+    foreach ($imagePath in @($model.pepakura.imgs)) {
+      if ([string]::IsNullOrWhiteSpace([string]$imagePath)) { continue }
+      $localPath = Join-Path $root ([string]$imagePath)
+      if (-not (Test-Path -LiteralPath $localPath)) {
+        Write-Warning "Se omite una imagen de Pepakura inexistente de '$name': $imagePath"
+        continue
+      }
+      $pepakuraImageNumber++
+      $dimensions = Get-ImageDimensions $localPath
+      $url = Get-AssetUrl ([string]$imagePath)
+      $alt = "$name — vista Pepakura $pepakuraImageNumber"
+      $size = if ($dimensions.Width -gt 0 -and $dimensions.Height -gt 0) { " width=`"$($dimensions.Width)`" height=`"$($dimensions.Height)`"" } else { '' }
+      $pepakuraImagesMarkup.Add("<figure><img src=`"$url`" alt=`"$(ConvertTo-Html $alt)`" loading=`"lazy`" decoding=`"async`"$size><figcaption>$(ConvertTo-Html $alt)</figcaption></figure>")
+      $imageUrls.Add($url)
+    }
+    if ($pepakuraImagesMarkup.Count -gt 0) {
+      $pepakuraMarkup = "<section aria-labelledby=`"pepakura-title`"><h2 id=`"pepakura-title`">Vistas de Pepakura</h2><div class=`"gallery`">$($pepakuraImagesMarkup -join '')</div></section>"
+    }
+  }
+
   $facts = New-Object System.Collections.Generic.List[string]
   $facts.Add("<div><dt>Categoría</dt><dd>$(ConvertTo-Html $category.Title)</dd></div>")
   if ($model.meta) {
@@ -452,6 +476,7 @@ function Build-ModelPage {
       <section aria-labelledby="details-title"><h2 id="details-title">Información del modelo</h2><dl>$factsMarkup</dl></section>
       $tagsMarkup
       $(if ($extraImagesMarkup) { "<section aria-labelledby=`"gallery-title`"><h2 id=`"gallery-title`">Imágenes del modelo</h2><div class=`"gallery`">$extraImagesMarkup</div></section>" })
+      $pepakuraMarkup
     </article>
     $relatedSection
     <p><a href="$(Get-PageUrl $category.Route)">Ver todos los modelos de $safeCategory</a></p>
@@ -537,7 +562,8 @@ foreach ($model in $models) {
   $categoryId = Get-CategoryId $model
   $category = $categories | Where-Object { $_.Id -eq $categoryId } | Select-Object -First 1
   if (-not $category) { throw "Categoría sin definir para '$($model.name)'." }
-  $slug = ConvertTo-Slug ([string]$model.name)
+  $slugSource = if (-not [string]::IsNullOrWhiteSpace([string]$model.slug)) { [string]$model.slug } else { [string]$model.name }
+  $slug = ConvertTo-Slug $slugSource
   $routeRoot = if ($model.isCommission) { 'services' } elseif ($categoryId -eq 'cascos') { 'helmets' } elseif ($categoryId -eq 'figuras') { 'figures' } elseif ($categoryId -eq 'otros') { 'other' } else { 'models' }
   $route = "$routeRoot/$slug"
   $counter = 2
@@ -617,14 +643,31 @@ foreach ($url in $allPageUrls) {
 }
 $seenImageUrls = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
 foreach ($entry in $entries) {
-  $imageUrl = Get-AssetUrl $entry.PrimaryImage
   $loc = [System.Security.SecurityElement]::Escape($entry.Canonical)
-  $img = [System.Security.SecurityElement]::Escape($imageUrl)
-  $caption = [System.Security.SecurityElement]::Escape([string]$entry.Model.name)
-  $sitemapLines.Add("  <url><loc>$loc</loc><image:image><image:loc>$img</image:loc><image:title>$caption</image:title></image:image></url>")
-  if ($seenImageUrls.Add($imageUrl)) {
-    $imageSitemapLines.Add("  <url><loc>$loc</loc><image:image><image:loc>$img</image:loc><image:title>$caption</image:title></image:image></url>")
+  $imagePaths = @($entry.PrimaryImage)
+  if ($entry.Model.includePepakuraInSeo) {
+    $imagePaths = @($entry.Model.imgs) + @($entry.Model.pepakura.imgs)
   }
+  $sitemapLines.Add("  <url><loc>$loc</loc>")
+  $imageNumber = 0
+  foreach ($imagePath in $imagePaths) {
+    if ([string]::IsNullOrWhiteSpace([string]$imagePath) -or -not (Test-Path -LiteralPath (Join-Path $root ([string]$imagePath)))) { continue }
+    $imageNumber++
+    $imageUrl = Get-AssetUrl ([string]$imagePath)
+    $img = [System.Security.SecurityElement]::Escape($imageUrl)
+    $captionText = if ($entry.Model.includePepakuraInSeo -and $imageNumber -gt @($entry.Model.imgs).Count) {
+      "$($entry.Model.name) — vista Pepakura $($imageNumber - @($entry.Model.imgs).Count)"
+    } else {
+      "$($entry.Model.name) — vista $imageNumber"
+    }
+    $caption = [System.Security.SecurityElement]::Escape($captionText)
+    $imageMarkup = "<image:image><image:loc>$img</image:loc><image:title>$caption</image:title></image:image>"
+    $sitemapLines.Add("    $imageMarkup")
+    if ($seenImageUrls.Add($imageUrl)) {
+      $imageSitemapLines.Add("  <url><loc>$loc</loc>$imageMarkup</url>")
+    }
+  }
+  $sitemapLines.Add('  </url>')
 }
 $sitemapLines.Add('</urlset>')
 $imageSitemapLines.Add('</urlset>')
