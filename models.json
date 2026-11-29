@@ -14,6 +14,85 @@
     }
   },
   {
+    "name": "Formula E – Jean-Éric Vergne 2026 | Gen3 Evo | 1:18",
+    "slug": "formula-e-jean-eric-vergne-2026",
+    "desc": "Bring the Citroën Formula E Gen3 Evo #25 driven by Jean-Éric Vergne in the 2026 season to your papercraft collection.<br><br>This highly detailed papercraft model has been designed at 1:18 scale, combining realistic proportions and carefully developed details to recreate the distinctive appearance of the Citroën Formula E single-seater.<br><br><strong>Model details:</strong><br>Driver: Jean-Éric Vergne<br>Category: Formula E<br>Generation: Gen3 Evo<br>Season: 2026<br>Scale: 1:18<br>Number: 25<br>Format: Digital papercraft model<br><br>Designed and developed entirely by MW3, with original techniques focused on achieving realistic and optimized papercraft models.",
+    "seoTitle": "Formula E – Jean-Éric Vergne 2026 | Gen3 Evo | 1:18 | MW3",
+    "seoDescription": "Discover the Citroën Formula E Gen3 Evo #25 driven by Jean-Éric Vergne in 2026. A detailed MW3 papercraft model in 1:18 scale.",
+    "scale": "1:18",
+    "tags": [
+      "Formula E",
+      "Citroën",
+      "Jean-Éric Vergne",
+      "Gen3 Evo",
+      "2026",
+      "25",
+      "1:18"
+    ],
+    "meta": {
+      "Auto": "Citroën Formula E Gen3 Evo #25",
+      "Equipo": "Citroën",
+      "Piloto": "Jean-Éric Vergne",
+      "Generación": "Gen3 Evo",
+      "Temporada": "2026",
+      "Número": "25",
+      "Escala": "1:18",
+      "Formato": "Digital papercraft model"
+    },
+    "imgs": [
+      "imgs/CITRO1.png",
+      "imgs/CITRO2.png",
+      "imgs/CITRO3.png",
+      "imgs/CITRO4.png",
+      "imgs/CITRO5.png",
+      "imgs/CITRO6.png"
+    ],
+    "file": "https://ko-fi.com/s/4bc0177588",
+    "cardClass": "premium",
+    "isPremium": true,
+    "price": 7.49,
+    "priceCurrency": "USD",
+    "exactPriceOnBuyButton": true,
+    "hidePremiumLabel": false,
+    "includePepakuraInSeo": true,
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "These images show how the papercraft pieces are laid out in Pepakura before printing and assembly.",
+      "imgs": [
+        "imgs/CITRO7.png",
+        "imgs/CITRO8.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "Citroën · Gen3 Evo · Escala 1:18",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Modelo papercraft",
+      "modal": {
+        "title": "Formula E: Jean-Éric Vergne 2026 | Gen3 Evo | 1:18",
+        "rows": [
+          {
+            "icon": "flag",
+            "label": "Categoría",
+            "value": "Formula E"
+          },
+          {
+            "icon": "team",
+            "label": "Equipo",
+            "value": "Citroën"
+          },
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Jean-Éric Vergne"
+          }
+        ],
+        "desc": "Citroën Formula E Gen3 Evo #25 driven by Jean-Éric Vergne in the 2026 season."
+      }
+    }
+  },
+  {
     "name": "Formula E Pascal Wehrlein 2026",
     "desc": "Modelo de papercraft del Porsche Formula E Gen3 Evo de Pascal Wehrlein para la temporada 2026, a escala 1:18.",
     "seoTitle": "Formula E Pascal Wehrlein 2026 Gen3 Evo Papercraft | MW3",
