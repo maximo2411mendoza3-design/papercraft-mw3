@@ -14,6 +14,80 @@
     }
   },
   {
+    "name": "Williams FW47 F1 2025 — Carlos Sainz · 1:18",
+    "slug": "williams-fw47-f1-2025-carlos-sainz",
+    "desc": "Modelo de papercraft del Williams FW47 de Carlos Sainz para la temporada 2025 de Fórmula 1, diseñado a escala 1:18. Incluye seis vistas del modelo y dos vistas previas en Pepakura. Imprime en cartulina de 200 g para mejores resultados.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
+    "seoTitle": "Williams FW47 F1 2025 — Carlos Sainz | Papercraft 1:18 | MW3",
+    "seoDescription": "Modelo de papercraft 1:18 del Williams FW47 de Carlos Sainz para la temporada 2025 de Fórmula 1.",
+    "scale": "1:18",
+    "tags": [
+      "F1",
+      "Williams",
+      "Carlos Sainz",
+      "2025",
+      "FW47",
+      "1:18"
+    ],
+    "meta": {
+      "Auto": "Williams FW47 F1",
+      "Piloto": "Carlos Sainz",
+      "Temporada": "F1 2025",
+      "Escala": "1:18",
+      "Formato": "PDF",
+      "Dificultad": "Media"
+    },
+    "imgs": [
+      "imgs/JULP1.png",
+      "imgs/JULP2.png",
+      "imgs/JULP3.png",
+      "imgs/JULP4.png",
+      "imgs/JULP5.png",
+      "imgs/JULP6.png"
+    ],
+    "file": "https://ko-fi.com/s/8517ee96e4",
+    "cardClass": "premium",
+    "isPremium": true,
+    "price": 7.5,
+    "priceCurrency": "USD",
+    "exactPriceOnBuyButton": true,
+    "includePepakuraInSeo": true,
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas previas del modelo del Williams FW47 de Carlos Sainz desarrollado en Pepakura antes de imprimirlo y armarlo.",
+      "imgs": [
+        "imgs/JULP7.png",
+        "imgs/JULP8.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "Williams · Carlos Sainz · Escala 1:18",
+      "year": "2025",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Modelo papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "flag",
+            "label": "Categoría",
+            "value": "Fórmula 1"
+          },
+          {
+            "icon": "team",
+            "label": "Equipo",
+            "value": "Williams"
+          },
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Carlos Sainz"
+          }
+        ],
+        "desc": "Williams FW47 de Carlos Sainz para la temporada 2025, en escala 1:18."
+      }
+    }
+  },
+  {
     "name": "Formula Academy — Ava Dobson #55 · 2026 · 1:18",
     "slug": "formula-academy-ava-dobson-2026",
     "desc": "Modelo de papercraft del monoplaza #55 de Ava Dobson con la decoración de American Express para la temporada 2026 de Formula Academy (F1 Academy). El diseño celeste y rosa representa la imagen del equipo Hitech en la categoría.<br><br>Diseñado a escala 1:18, con detalles de carrocería, alerones y ruedas para recrear el monoplaza. Imprime en cartulina de 200 g para mejores resultados. Incluye vistas del modelo y vistas previas en Pepakura.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
