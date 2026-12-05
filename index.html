@@ -1175,7 +1175,9 @@
       height: 100%;
       background: var(--surface2);
       overflow: hidden;
+      cursor: zoom-in;
     }
+    .modal-img-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .modal-img-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .modal-img-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .modal-img-cell.full-single { grid-column: 1 / -1; width: 100%; justify-self: center; }
@@ -1574,7 +1576,8 @@
     .m2-gallery { position: relative; aspect-ratio: 1.6 / 1; overflow: hidden; border-radius: 13px; background: var(--surface2); flex-shrink: 0; touch-action: pan-y; }
     .m2-track { display: flex; gap: 5px; height: 100%; will-change: transform; }
     .m2-slide { flex: 0 0 100%; min-width: 0; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .m2-cell { position: relative; height: 100%; border-radius: 13px; overflow: hidden; background: var(--bg); }
+    .m2-cell { position: relative; height: 100%; border-radius: 13px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
+    .m2-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .m2-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .m2-cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
     .m2-cell img.in { opacity: 1; transform: scale(1); }
@@ -1671,12 +1674,22 @@
     .m2-handle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* visor "Ampliar vista" */
-    #m2-zoom { display: none; position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 1rem; cursor: zoom-out; }
+    #m2-zoom { display: none; position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.97); align-items: center; justify-content: center; padding: 20px 68px; cursor: zoom-out; touch-action: pan-y; }
     #m2-zoom.open { display: flex; animation: m2-fade .3s ease both; }
-    #m2-zoom img { max-width: 94vw; max-height: 78vh; border-radius: 10px; background: #fff; animation: m2-pop .4s cubic-bezier(.2,.85,.25,1) both; cursor: default; }
-    .m2-ztabs { display: flex; gap: 8px; }
-    .m2-ztab { background: rgba(255,255,255,0.12); color: #fff; font-size: 0.8rem; padding: 8px 16px; border-radius: 99px; cursor: pointer; transition: background .2s; }
-    .m2-ztab.active, .m2-ztab:hover { background: rgba(255,255,255,0.28); }
+    .m2-zoom-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .m2-zoom-image-wrap { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }
+    #m2-zoom-image { display: block; max-width: 100%; max-height: calc(100vh - 40px); object-fit: contain; transition: opacity .24s ease, transform .24s ease; cursor: default; }
+    #m2-zoom.is-changing #m2-zoom-image { opacity: .12; transform: scale(.985); }
+    .m2-zoom-watermark { position: absolute; right: 14px; bottom: 13px; width: clamp(58px, 8vw, 112px); height: auto; opacity: .8; filter: drop-shadow(0 1px 4px rgba(0,0,0,.9)); pointer-events: none; }
+    .m2-zoom-control { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: rgba(20,20,20,.62); color: #fff; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+    .m2-zoom-control:hover { background: rgba(255,255,255,.2); transform: scale(1.06); }
+    .m2-zoom-control svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .m2-zoom-prev { left: 0; top: 50%; transform: translateY(-50%); }
+    .m2-zoom-prev:hover { transform: translateY(-50%) scale(1.06); }
+    .m2-zoom-next { right: 0; top: 50%; transform: translateY(-50%); }
+    .m2-zoom-next:hover { transform: translateY(-50%) scale(1.06); }
+    .m2-zoom-close { top: 0; right: 0; }
+    .m2-zoom-counter { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .82rem; text-shadow: 0 1px 5px #000; }
 
     /* animación de entrada escalonada */
     .m2-r { animation: m2-rise .65s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0ms) + 140ms); }
@@ -1999,6 +2012,7 @@
         <h2>Explorar</h2>
         <a href="#category-f1" onclick="scrollToCategory('f1'); return false;">Autos</a>
         <a href="#category-formula-e" onclick="scrollToCategory('formula-e'); return false;">Formula E</a>
+        <a href="#category-formula-academy" onclick="scrollToCategory('formula-academy'); return false;">Formula Academy</a>
         <a href="#category-cascos" onclick="scrollToCategory('cascos'); return false;">Cascos</a>
         <a href="#category-figuras" onclick="scrollToCategory('figuras'); return false;">Figuras</a>
         <a href="#category-otros" onclick="scrollToCategory('otros'); return false;">Otros</a>
@@ -2757,6 +2771,7 @@ function render(list) {
 }
 let modalPairs = [];
 let modalPairIdx = 0;
+let modalCurrentModelName = '';
 let modalIsMini = false;
 let modalIsCommission = false;
 
@@ -2777,6 +2792,7 @@ const m2Svg = {
   next: `<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`
 };
 let m2Pairs = [], m2Pos = 0, m2Idx = 0, m2Sliding = false, m2Timer = null, m2Hover = false, m2CloseT = null, m2Pepa = [];
+let m2CurrentModelName = '', m2ZoomImages = [], m2ZoomIndex = 0, m2ZoomTitle = '', m2ZoomChanging = false, m2ZoomChangeTimer = null;
 
 function m2SetPos(animate) {
   const t = document.getElementById('m2-track');
@@ -2818,6 +2834,7 @@ function openModalV2(m, idx) {
   const c = m.cardV2 || {};
   const d = c.modal || {};
   const root = document.getElementById('m2');
+  m2CurrentModelName = m.name;
   clearTimeout(m2CloseT);
   root.classList.remove('closing');
 
@@ -2829,7 +2846,7 @@ function openModalV2(m, idx) {
 
   const imgTag = (src, alt) => `<img src="${src}" alt="${alt}"${imageDimensionAttributes(src)} draggable="false" onload="this.classList.add('in')" onerror="this.classList.add('in')">`;
   const slideHtml = (pair, p) => `<div class="m2-slide">` + pair.map((src, i) =>
-    `<div class="m2-cell${pair.length === 1 ? ' single' : ''}">${imgTag(src, `${m.name} — foto ${p * 2 + i + 1}`)}</div>`).join('') + `</div>`;
+    `<div class="m2-cell${pair.length === 1 ? ' single' : ''}" onclick="event.stopPropagation(); openM2PhotoZoom(${p * 2 + i})" role="button" tabindex="0" aria-label="Ampliar foto ${p * 2 + i + 1} de ${m.name}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openM2PhotoZoom(${p * 2 + i})}">${imgTag(src, `${m.name} — foto ${p * 2 + i + 1}`)}</div>`).join('') + `</div>`;
   const slides = m2Pairs.map(slideHtml).join('') + (n > 1 ? slideHtml(m2Pairs[0], 0) : '');
   const gallery = `<div class="m2-gallery m2-r" id="m2-gallery" style="--d:0ms">
       <div class="m2-track" id="m2-track">${slides}</div>
@@ -2997,17 +3014,86 @@ function closeModalV2(e) {
 }
 
 function openM2Zoom(i) {
-  if (!m2Pepa.length) return;
+  openM2PhotoZoomSet(i, m2Pepa, m2CurrentModelName);
+}
+function openM2PhotoZoom(i) {
+  openM2PhotoZoomSet(i, m2Pairs.flat(), m2CurrentModelName);
+}
+function openModalPhotoZoom(i) {
+  openM2PhotoZoomSet(i, modalPairs.flat(), modalCurrentModelName);
+}
+function openM2PhotoZoomSet(i, images, title) {
+  if (!images || !images.length) return;
   const z = document.getElementById('m2-zoom');
-  const labels = ['Vista del modelo 3D', 'Desarrollo de las piezas'];
-  z.innerHTML = `<img src="${m2Pepa[i]}" alt="${labels[i]} — ${m.name}"${imageDimensionAttributes(m2Pepa[i])} onclick="event.stopPropagation()">` +
-    (m2Pepa.length > 1 ? `<div class="m2-ztabs">${m2Pepa.map((_, k) => `<div class="m2-ztab ${k === i ? 'active' : ''}" onclick="event.stopPropagation(); openM2Zoom(${k})">${labels[k]}</div>`).join('')}</div>` : '');
+  m2ZoomImages = images.filter(Boolean);
+  m2ZoomIndex = Math.max(0, Math.min(i, m2ZoomImages.length - 1));
+  m2ZoomTitle = title || m2CurrentModelName || modalCurrentModelName || 'Modelo MW3';
+  z.innerHTML = `<div class="m2-zoom-stage">
+      <div class="m2-zoom-image-wrap">
+        <img id="m2-zoom-image" alt="" onclick="event.stopPropagation()">
+        <img class="m2-zoom-watermark" src="/imgs/log23.png" alt="" aria-hidden="true">
+      </div>
+      ${m2ZoomImages.length > 1 ? `<button type="button" class="m2-zoom-control m2-zoom-prev" onclick="event.stopPropagation(); m2ZoomMove(-1)" aria-label="Imagen anterior">${m2Svg.prev}</button>
+      <button type="button" class="m2-zoom-control m2-zoom-next" onclick="event.stopPropagation(); m2ZoomMove(1)" aria-label="Imagen siguiente">${m2Svg.next}</button>
+      <div class="m2-zoom-counter" id="m2-zoom-counter"></div>` : ''}
+      <button type="button" class="m2-zoom-control m2-zoom-close" onclick="event.stopPropagation(); closeM2Zoom()" aria-label="Cerrar visor">${m2Svg.close}</button>
+    </div>`;
+  z.classList.remove('is-changing');
   z.classList.add('open');
+  renderM2ZoomImage();
+
+  let touchStartX = null;
+  z.ontouchstart = e => {
+    if (e.target.closest && e.target.closest('button')) return;
+    touchStartX = e.touches[0].clientX;
+  };
+  z.ontouchend = e => {
+    if (touchStartX === null) return;
+    const distance = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(distance) > 45) m2ZoomMove(distance < 0 ? 1 : -1);
+  };
+}
+function renderM2ZoomImage() {
+  const image = document.getElementById('m2-zoom-image');
+  if (!image || !m2ZoomImages.length) return;
+  const src = m2ZoomImages[m2ZoomIndex];
+  image.src = src;
+  image.alt = `${m2ZoomTitle} — imagen ${m2ZoomIndex + 1} de ${m2ZoomImages.length}`;
+  const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
+  if (dimensions) {
+    image.width = dimensions.width;
+    image.height = dimensions.height;
+  } else {
+    image.removeAttribute('width');
+    image.removeAttribute('height');
+  }
+  const counter = document.getElementById('m2-zoom-counter');
+  if (counter) counter.textContent = `${m2ZoomIndex + 1} / ${m2ZoomImages.length}`;
+}
+function m2ZoomMove(delta) {
+  if (m2ZoomImages.length < 2 || m2ZoomChanging) return;
+  const z = document.getElementById('m2-zoom');
+  m2ZoomChanging = true;
+  z.classList.add('is-changing');
+  clearTimeout(m2ZoomChangeTimer);
+  m2ZoomChangeTimer = setTimeout(() => {
+    m2ZoomIndex = (m2ZoomIndex + delta + m2ZoomImages.length) % m2ZoomImages.length;
+    renderM2ZoomImage();
+    requestAnimationFrame(() => {
+      z.classList.remove('is-changing');
+      setTimeout(() => { m2ZoomChanging = false; }, 250);
+    });
+  }, 130);
 }
 function closeM2Zoom(e) {
   const z = document.getElementById('m2-zoom');
   if (e && e.target.tagName === 'IMG') return;
-  z.classList.remove('open');
+  clearTimeout(m2ZoomChangeTimer);
+  m2ZoomChanging = false;
+  z.classList.remove('open', 'is-changing');
+  z.innerHTML = '';
+  m2ZoomImages = [];
 }
 
 function updateLegacyModalScrollHint() {
@@ -3181,6 +3267,7 @@ function startModalAuto() {
 
 function renderModalPair(modelName) {
   stopModalAuto();
+  modalCurrentModelName = modelName;
   const mi = document.getElementById('modal-imgs');
   mi.className = 'modal-imgs' + (modalIsMini ? ' mini-view' : '');
   const n = modalPairs.length;
@@ -3189,7 +3276,7 @@ function renderModalPair(modelName) {
 
   const slideHtml = (pair, p) =>
     `<div class="modal-slide">` + pair.map((src, i) =>
-      `<div class="modal-img-cell${pair.length === 1 ? (modalIsCommission ? ' full-single' : ' single') : ''}"><img src="${src}" alt="${modelName} — foto ${p * 2 + i + 1}"${imageDimensionAttributes(src)} draggable="false"></div>`
+      `<div class="modal-img-cell${pair.length === 1 ? (modalIsCommission ? ' full-single' : ' single') : ''}" onclick="event.stopPropagation(); openModalPhotoZoom(${p * 2 + i})" role="button" tabindex="0" aria-label="Ampliar foto ${p * 2 + i + 1} de ${modelName}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModalPhotoZoom(${p * 2 + i})}"><img src="${src}" alt="${modelName} — foto ${p * 2 + i + 1}"${imageDimensionAttributes(src)} draggable="false"></div>`
     ).join('') + `</div>`;
 
   // Con más de una página se agrega una copia de la primera al final: así el bucle
@@ -3290,9 +3377,13 @@ function closeModal(e) {
 }
 
 document.addEventListener('keydown', e => {
+  const zoom = document.getElementById('m2-zoom');
+  if (zoom && zoom.classList.contains('open')) {
+    if (e.key === 'Escape') { e.preventDefault(); closeM2Zoom(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); m2ZoomMove(-1); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); m2ZoomMove(1); return; }
+  }
   if (e.key !== 'Escape') return;
-  const z = document.getElementById('m2-zoom');
-  if (z && z.classList.contains('open')) { closeM2Zoom(); return; }
   closeModalV2();
   closeModal();
 });
@@ -3301,6 +3392,7 @@ const CATEGORY_PAGE_SIZE = 8;
 const CATEGORY_SECTIONS = [
   { id: 'f1', title: 'Fórmula 1' },
   { id: 'formula-e', title: 'Formula E' },
+  { id: 'formula-academy', title: 'Formula Academy' },
   { id: 'gt3', title: 'Autos GT3' },
   { id: 'cascos', title: 'Cascos' },
   { id: 'figuras', title: 'Figuras' },
@@ -3321,6 +3413,7 @@ function getCategory(m) {
   if (m.isCasco || tags.some(t => t.toLowerCase() === 'casco')) return 'cascos';
   if (tags.some(t => t.toLowerCase() === 'piloto') || name.includes('figura')) return 'figuras';
   if (tags.some(t => t.toLowerCase().includes('trofeo')) || name.includes('trofeo')) return 'otros';
+  if (tags.some(t => t.toLowerCase() === 'formula academy') || /\bformula\s+academy\b/i.test(name)) return 'formula-academy';
   if (tags.some(t => t.toLowerCase() === 'formula e') || /\bformula\s+e\b/i.test(name)) return 'formula-e';
   if (tags.some(t => /gt[\s-]?3/i.test(t)) || /gt[\s-]?3/i.test(name)) return 'gt3';
   if (tags.some(t => t.toLowerCase() === 'f1') || /\bf1\b/i.test(name)) return 'f1';
@@ -3335,7 +3428,7 @@ function filter() {
     (m.tags||[]).some(t=>t.toLowerCase().includes(q)) ||
     (m.scale||'').includes(q)
   );
-  const categoryOrder = { f1: 0, 'formula-e': 1, gt3: 2, cascos: 3, figuras: 4, otros: 5 };
+  const categoryOrder = { f1: 0, 'formula-e': 1, 'formula-academy': 2, gt3: 3, cascos: 4, figuras: 5, otros: 6 };
   list.sort((a, b) => {
     const order = categoryOrder[getCategory(a)] - categoryOrder[getCategory(b)];
     if (order) return order;

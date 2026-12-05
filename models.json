@@ -2215,5 +2215,52 @@
     "file": "#",
     "cardClass": "",
     "isMini": true
+  },
+  {
+    "name": "Formula Academy — Ava Dobson #55 · 2026 · 1:18",
+    "slug": "formula-academy-ava-dobson-2026",
+    "desc": "Modelo de papercraft del monoplaza #55 de Ava Dobson con la decoración de American Express para la temporada 2026 de Formula Academy (F1 Academy). El diseño celeste y rosa representa la imagen del equipo Hitech en la categoría.<br><br>Diseñado a escala 1:18, con detalles de carrocería, alerones y ruedas para recrear el monoplaza. Imprime en cartulina de 200 g para mejores resultados. Incluye vistas del modelo y vistas previas en Pepakura.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
+    "seoTitle": "Formula Academy 2026 — Ava Dobson #55 | Papercraft 1:18 | MW3",
+    "seoDescription": "Modelo de papercraft 1:18 del monoplaza #55 de Ava Dobson con decoración American Express para Formula Academy 2026.",
+    "scale": "1:18",
+    "tags": [
+      "Formula Academy",
+      "F1 Academy",
+      "Hitech",
+      "Ava Dobson",
+      "American Express",
+      "2026",
+      "55",
+      "1:18"
+    ],
+    "meta": {
+      "Auto": "Monoplaza Formula Academy #55",
+      "Piloto": "Ava Dobson",
+      "Temporada": "2026",
+      "Equipo": "Hitech",
+      "Decoración": "American Express",
+      "Escala": "1:18",
+      "Formato": "PDF",
+      "Dificultad": "Media"
+    },
+    "imgs": [
+      "imgs/55 1.png",
+      "imgs/55 2.png",
+      "imgs/55 3.png",
+      "imgs/55 4.png",
+      "imgs/55 5.png",
+      "imgs/55 6.png"
+    ],
+    "file": "https://www.mediafire.com/file/149axma8dapfm8w/MW3+55.rar/file",
+    "cardClass": "",
+    "includePepakuraInSeo": true,
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas previas del modelo de Ava Dobson desarrollado en Pepakura antes de imprimirlo y armarlo.",
+      "imgs": [
+        "imgs/55 7.png",
+        "imgs/55 8.png"
+      ]
+    }
   }
 ]
