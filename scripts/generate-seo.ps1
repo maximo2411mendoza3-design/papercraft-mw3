@@ -54,6 +54,7 @@ foreach ($model in $models) {
 $categories = @(
   [pscustomobject]@{ Id = 'f1'; Title = 'Fórmula 1'; Route = 'categories/formula-1' },
   [pscustomobject]@{ Id = 'formula-e'; Title = 'Formula E'; Route = 'categories/formula-e' },
+  [pscustomobject]@{ Id = 'formula-academy'; Title = 'Formula Academy'; Route = 'categories/formula-academy' },
   [pscustomobject]@{ Id = 'gt3'; Title = 'Autos GT3'; Route = 'categories/gt3' },
   [pscustomobject]@{ Id = 'cascos'; Title = 'Cascos'; Route = 'categories/helmets' },
   [pscustomobject]@{ Id = 'figuras'; Title = 'Figuras'; Route = 'categories/figures' },
@@ -121,6 +122,7 @@ function Get-CategoryId {
   if ($Model.isCasco -or ($tags | Where-Object { $_ -ieq 'Casco' })) { return 'cascos' }
   if (($tags | Where-Object { $_ -ieq 'Piloto' }) -or ([string]$Model.name -match '(?i)figura')) { return 'figuras' }
   if (($tags | Where-Object { $_ -match '(?i)trofeo' }) -or ([string]$Model.name -match '(?i)trofeo')) { return 'otros' }
+  if (($tags | Where-Object { $_ -ieq 'Formula Academy' }) -or ([string]$Model.name -match '(?i)\bFormula\s+Academy\b')) { return 'formula-academy' }
   if (($tags | Where-Object { $_ -ieq 'Formula E' }) -or ([string]$Model.name -match '(?i)\bFormula\s+E\b')) { return 'formula-e' }
   if (($tags | Where-Object { $_ -match '(?i)gt[\s-]?3' }) -or ([string]$Model.name -match '(?i)gt[\s-]?3')) { return 'gt3' }
   if (($tags | Where-Object { $_ -ieq 'F1' }) -or ([string]$Model.name -match '(?i)\bf1\b')) { return 'f1' }
@@ -492,7 +494,8 @@ function Build-CategoryPage {
   param([object]$Category, [object[]]$Entries)
   $canonical = Get-PageUrl $Category.Route
   $count = $Entries.Count
-  $description = "Explorá $count publicaciones de papercraft de $($Category.Title) de MW3. Consultá imágenes e información de cada modelo."
+  $publicationLabel = if ($count -eq 1) { 'publicación' } else { 'publicaciones' }
+  $description = "Explorá $count $publicationLabel de papercraft de $($Category.Title) de MW3. Consultá imágenes e información de cada modelo."
   $title = "$($Category.Title) en papercraft | Catálogo MW3"
   $itemsMarkup = New-Object System.Collections.Generic.List[string]
   $itemList = New-Object System.Collections.Generic.List[object]
