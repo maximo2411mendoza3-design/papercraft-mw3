@@ -17,7 +17,7 @@ $modelsFile = Join-Path $root 'models.json'
 
 if ($CopySiteFiles -and $OutputRoot -ne [System.IO.Path]::GetFullPath($root)) {
   New-Item -ItemType Directory -Path $OutputRoot -Force | Out-Null
-  $generatedDirectories = @('models', 'helmets', 'figures', 'other', 'services', 'categories')
+  $generatedDirectories = @('models', 'helmets', 'figures', 'other', 'services', 'categories', 'herramientas')
   foreach ($item in Get-ChildItem -LiteralPath $root -Force) {
     if ($item.Name.StartsWith('.') -or $item.Name -eq 'scripts' -or $generatedDirectories -contains $item.Name) { continue }
     if ($item.FullName -eq $OutputRoot) { continue }
