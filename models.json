@@ -14,6 +14,82 @@
     }
   },
   {
+    "name": "Formula Academy · Rodin Motorsport — Alisha Palmowski #2 · 2025 · 1:18",
+    "slug": "formula-academy-alisha-palmowski-2025",
+    "desc": "Modelo de papercraft del monoplaza #2 de Alisha Palmowski con el equipo Rodin Motorsport para la temporada 2025 de Formula Academy (F1 Academy). Diseñado a escala 1:18, con detalles de carrocería, alerones y ruedas para recrear el monoplaza. Imprime en cartulina de 200 g para mejores resultados. Incluye seis vistas del modelo y dos vistas previas en Pepakura.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
+    "seoTitle": "Formula Academy — Rodin Motorsport — Alisha Palmowski #2 2025 | Papercraft 1:18 | MW3",
+    "seoDescription": "Modelo de papercraft 1:18 del monoplaza #2 de Alisha Palmowski con Rodin Motorsport para Formula Academy 2025.",
+    "scale": "1:18",
+    "tags": [
+      "Formula Academy",
+      "F1 Academy",
+      "Rodin Motorsport",
+      "Alisha Palmowski",
+      "2025",
+      "2",
+      "1:18"
+    ],
+    "meta": {
+      "Auto": "Monoplaza Formula Academy #2",
+      "Piloto": "Alisha Palmowski",
+      "Temporada": "2025",
+      "Equipo": "Rodin Motorsport",
+      "Escala": "1:18",
+      "Formato": "PDF",
+      "Dificultad": "Media"
+    },
+    "imgs": [
+      "imgs/GMH1.png",
+      "imgs/GMH2.png",
+      "imgs/GMH3.png",
+      "imgs/GMH4.png",
+      "imgs/GMH5.png",
+      "imgs/GMH6.png"
+    ],
+    "file": "https://ko-fi.com/s/bdfc697270",
+    "cardClass": "premium",
+    "isPremium": true,
+    "price": 6.5,
+    "priceCurrency": "USD",
+    "exactPriceOnBuyButton": true,
+    "includePepakuraInSeo": true,
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas previas del modelo de Alisha Palmowski desarrollado en Pepakura antes de imprimirlo y armarlo.",
+      "imgs": [
+        "imgs/GMH7.png",
+        "imgs/GMH8.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "Rodin Motorsport · Alisha Palmowski · Escala 1:18",
+      "year": "2025",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Modelo papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "flag",
+            "label": "Categoría",
+            "value": "Formula Academy"
+          },
+          {
+            "icon": "team",
+            "label": "Equipo",
+            "value": "Rodin Motorsport"
+          },
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Alisha Palmowski"
+          }
+        ],
+        "desc": "Monoplaza #2 de Alisha Palmowski con Rodin Motorsport para Formula Academy 2025, a escala 1:18."
+      }
+    }
+  },
+  {
     "name": "Visa Cash App Racing Bulls – Isack Hadjar #6 2025 | Las Vegas GP Special Livery | 1:18",
     "slug": "visa-cash-app-racing-bulls-isack-hadjar-6-2025-las-vegas-gp-special-livery-1-18",
     "desc": "Modelo de papercraft del Visa Cash App Racing Bulls #6 de Isack Hadjar, con la livery especial del Gran Premio de Las Vegas de 2025. Diseñado a escala 1:18, incluye seis imágenes del modelo y dos vistas previas en Pepakura. Recomendado imprimir en cartulina de 200 g para mejores resultados.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
@@ -242,10 +318,10 @@
     }
   },
   {
-    "name": "Formula Academy — Ava Dobson #55 · 2026 · 1:18",
+    "name": "Formula Academy · Hitech — Ava Dobson #55 · 2026 · 1:18",
     "slug": "formula-academy-ava-dobson-2026",
     "desc": "Modelo de papercraft del monoplaza #55 de Ava Dobson con la decoración de American Express para la temporada 2026 de Formula Academy (F1 Academy). El diseño celeste y rosa representa la imagen del equipo Hitech en la categoría.<br><br>Diseñado a escala 1:18, con detalles de carrocería, alerones y ruedas para recrear el monoplaza. Imprime en cartulina de 200 g para mejores resultados. Incluye vistas del modelo y vistas previas en Pepakura.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
-    "seoTitle": "Formula Academy 2026 — Ava Dobson #55 | Papercraft 1:18 | MW3",
+    "seoTitle": "Formula Academy — Hitech — Ava Dobson #55 2026 | Papercraft 1:18 | MW3",
     "seoDescription": "Modelo de papercraft 1:18 del monoplaza #55 de Ava Dobson con decoración American Express para Formula Academy 2026.",
     "scale": "1:18",
     "tags": [
