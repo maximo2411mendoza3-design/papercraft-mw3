@@ -234,7 +234,7 @@ function Build-Head {
   $safeImageAlt = ConvertTo-Html $ImageAlt
   return @"
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -255,6 +255,7 @@ function Build-Head {
   <meta name="twitter:image" content="$safeImage">
   <meta name="twitter:image:alt" content="$safeImageAlt">
   <script type="application/ld+json">$SchemaJson</script>
+  <script src="/i18n.js" defer></script>
   <script src="/analytics.js" defer></script>
   <style>
     :root{color-scheme:light;--text:#000;--muted:#666;--line:#dedee1;--surface:#fff;--soft:#f4f4f5}
@@ -273,7 +274,7 @@ function Build-Head {
     dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
     dl div{padding:10px 12px;background:var(--soft);border-radius:9px}dt{font-weight:700}dd{margin:0;color:#444}
     .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tags li{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--soft);font-size:.86rem}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.action{display:inline-flex;padding:10px 16px;border-radius:99px;background:#100c08;color:#fff;text-decoration:none;font-weight:650}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.action{display:inline-flex;padding:10px 16px;border-radius:99px;background:#047857;color:#fff;text-decoration:none;font-weight:650}
     .action.secondary{background:#f0f0f1;color:#111;border:1px solid var(--line)}.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
     .related-card{text-decoration:none}.related-card strong{display:block;padding:10px 12px}.category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
     .category-card{text-decoration:none}.category-card img{aspect-ratio:4/3;object-fit:cover}.category-card strong{display:block;padding:10px 12px}
