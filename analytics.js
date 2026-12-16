@@ -26,10 +26,7 @@
   const page = document.body;
   const pageType = page.dataset.mw3PageType;
   if (pageType === 'model') {
-    window.mw3Track('view_item', {
-      item_name: page.dataset.modelName,
-      item_category: page.dataset.modelCategory
-    });
+    trackModelEvent('view_item', page);
   } else if (pageType === 'category') {
     window.mw3Track('view_item_list', {
       item_list_name: page.dataset.categoryName,
@@ -44,8 +41,9 @@
     const explicitEvent = target.closest('[data-mw3-event]');
     if (explicitEvent) {
       const eventName = explicitEvent.dataset.mw3Event;
-      window.mw3Track(eventName === 'download_free' ? 'file_download' : eventName, {
-        item_name: explicitEvent.dataset.modelName || page.dataset.modelName || undefined
+      trackModelEvent(eventName === 'download_free' ? 'file_download' : eventName, explicitEvent, {
+        link_url: explicitEvent.href || undefined,
+        link_domain: explicitEvent.href ? getHost(explicitEvent.href) : undefined
       });
       return;
     }
@@ -59,21 +57,43 @@
 
     const card = target.closest('.card[aria-label^="Ver detalle de "]');
     if (card && !card.closest('.category-preview')) {
-      window.mw3Track('view_item', {
-        item_name: card.getAttribute('aria-label').replace(/^Ver detalle de /, '')
-      });
+      trackModelEvent('select_item', card, { item_list_name: 'Model catalog' });
+      return;
+    }
+
+    const featuredModelButton = target.closest('#home-hero-buy');
+    if (featuredModelButton) {
+      trackModelEvent('select_item', featuredModelButton, { item_list_name: 'Featured models' });
       return;
     }
 
     const downloadLink = target.closest('#modal-dl[href], .m2-pill.dl[href]');
     if (downloadLink && !downloadLink.classList.contains('modal-dl-soon')) {
-      window.mw3Track('file_download', { link_domain: getHost(downloadLink.href) });
+      trackModelEvent('file_download', downloadLink, {
+        link_url: downloadLink.href,
+        link_domain: getHost(downloadLink.href),
+        link_text: downloadLink.textContent.trim()
+      });
       return;
     }
 
-    const purchaseLink = target.closest('.modal-buy[href], .m2-buy[href], [onclick*="handleMpClick"]');
+    const purchaseLink = target.closest('.modal-buy[href], .m2-buy[href]');
     if (purchaseLink) {
-      window.mw3Track('begin_checkout', { link_domain: purchaseLink.href ? getHost(purchaseLink.href) : undefined });
+      trackModelEvent('begin_checkout', purchaseLink, {
+        link_url: purchaseLink.href,
+        link_domain: getHost(purchaseLink.href)
+      });
+      return;
+    }
+
+    const updateDownload = target.closest('.update-item-dl[href], .m2-update-dl[href]');
+    if (updateDownload) {
+      trackModelEvent('file_download', updateDownload, {
+        link_url: updateDownload.href,
+        link_domain: getHost(updateDownload.href),
+        link_text: updateDownload.textContent.trim(),
+        download_type: 'model_update'
+      });
       return;
     }
 
@@ -99,5 +119,45 @@
     } catch (error) {
       return undefined;
     }
+  }
+
+  function trackModelEvent(eventName, element, extraParameters = {}) {
+    const modelName = element.dataset.modelName ||
+      page.dataset.modelName ||
+      page.dataset.activeModelName ||
+      getCardModelName(element);
+    if (!modelName) {
+      window.mw3Track(eventName, extraParameters);
+      return;
+    }
+
+    const modelCategory = element.dataset.modelCategory ||
+      page.dataset.modelCategory ||
+      page.dataset.activeModelCategory;
+    const item = {
+      item_id: toItemId(modelName),
+      item_name: modelName
+    };
+    if (modelCategory) item.item_category = modelCategory;
+
+    window.mw3Track(eventName, {
+      model_name: modelName,
+      items: [item],
+      ...extraParameters
+    });
+  }
+
+  function getCardModelName(element) {
+    const card = element.closest('.card[aria-label^="Ver detalle de "]');
+    if (card) return card.getAttribute('aria-label').replace(/^Ver detalle de /, '');
+    return undefined;
+  }
+
+  function toItemId(name) {
+    return name.normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
   }
 })();

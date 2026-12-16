@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +37,8 @@
           "sameAs": [
             "https://www.instagram.com/mw3model/",
             "https://www.facebook.com/profile.php?id=61566660821624",
-            "https://t.me/+wUcJkJj8LwA1Y2U5"
+            "https://t.me/+wUcJkJj8LwA1Y2U5",
+            "https://ar.pinterest.com/MW3paper"
           ]
         },
         {
@@ -61,6 +62,29 @@
     }
   </script>
   <script src="/analytics.js" defer></script>
+  <script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js" defer id="mw3-kofi-widget-script"></script>
+  <script>
+    const mw3KofiWidgetScript = document.getElementById('mw3-kofi-widget-script');
+    mw3KofiWidgetScript.addEventListener('load', () => {
+      const container = document.getElementById('home-hero-kofi-widget');
+      const widget = window.kofiwidget2;
+      if (!container || !widget || typeof widget.init !== 'function' || typeof widget.getHTML !== 'function') {
+        console.error('No se pudo inicializar el widget de Ko-fi.');
+        return;
+      }
+
+      widget.init('Ko-fi', '#34496e', 'I4G421Y1P6');
+      const widgetHTML = widget.getHTML();
+      if (!widgetHTML) {
+        console.error('El widget de Ko-fi no generó contenido.');
+        return;
+      }
+      container.innerHTML = widgetHTML;
+    }, { once: true });
+    mw3KofiWidgetScript.addEventListener('error', () => {
+      console.error('No se pudo cargar el widget de Ko-fi.');
+    }, { once: true });
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { color-scheme: light; }
@@ -70,6 +94,8 @@
       --surface2:   #CFCFD3;
       --border:     rgba(0,0,0,0.12);
       --border2:    rgba(0,0,0,0.22);
+      --purchase-emerald: #047857;
+      --purchase-emerald-hover: #065F46;
       --wood:       #000000;
       --wood-light: #8C8889;
       --wood-dim:   rgba(0,0,0,0.07);
@@ -143,6 +169,182 @@
     }
     header h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.3px; color: var(--text); }
     header p  { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    .home-hero {
+      position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; overflow: hidden;
+      color: #F7F7F7;
+      background:
+        radial-gradient(ellipse at 76% 48%, rgba(207,207,211,0.12), transparent 34%),
+        linear-gradient(118deg, #090909 0%, #171717 57%, #100C08 100%);
+    }
+    .home-hero::before {
+      content: ''; position: absolute; z-index: -1; inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 72px 100%; opacity: 0.32;
+      mask-image: linear-gradient(90deg, transparent, #000 48%, transparent);
+    }
+    .home-hero::after {
+      content: ''; position: absolute; z-index: 0; right: 0; bottom: 0; left: 0;
+      height: clamp(220px, 38vh, 360px);
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255,255,255,0.015) 25%,
+        rgba(255,255,255,0.04) 42%,
+        rgba(255,255,255,0.12) 60%,
+        rgba(255,255,255,0.34) 78%,
+        rgba(255,255,255,0.68) 90%,
+        var(--bg) 100%
+      );
+      pointer-events: none;
+    }
+    .dark-theme .home-hero::after {
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(16,12,8,0.015) 25%,
+        rgba(16,12,8,0.04) 42%,
+        rgba(16,12,8,0.12) 60%,
+        rgba(16,12,8,0.34) 78%,
+        rgba(16,12,8,0.68) 90%,
+        var(--bg) 100%
+      );
+    }
+    .home-hero-inner {
+      position: relative; z-index: 1; width: min(1320px, 100%); min-height: 100vh; min-height: 100svh; margin: 0 auto;
+      padding: 48px clamp(24px, 5vw, 76px);
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      align-items: center; gap: clamp(28px, 5vw, 76px);
+    }
+    .home-hero-copy { position: relative; z-index: 1; max-width: 640px; }
+    .home-hero-logo {
+      display: block; width: min(100%, 370px); height: auto; margin-bottom: 20px;
+      object-fit: contain; object-position: left center;
+    }
+    .home-hero-trust {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 10px; color: rgba(245,245,245,0.72); font-size: 0.82rem;
+    }
+    .home-hero-kofi-logo {
+      min-height: 52px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 16px; border: 1px solid rgba(255,255,255,0.74); border-radius: 8px;
+      color: #242424; background: #FFFFFF; box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+      font-size: 1.08rem; font-weight: 800; letter-spacing: -0.035em; text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .home-hero-kofi-logo:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.24); }
+    .home-hero-kofi-logo svg { width: 25px; height: 25px; flex: 0 0 auto; }
+    .home-hero-kofi-widget { display: inline-flex; align-items: center; }
+    .home-hero-kofi-widget .btn-container { min-width: 0 !important; }
+    .home-hero-kofi-widget a.kofi-button {
+      min-width: 152px !important; min-height: 52px !important; padding: 2px 16px !important;
+      border-radius: 8px !important; font-size: 1.04rem !important; line-height: 48px !important;
+    }
+    .home-hero-kofi-widget span.kofitext { line-height: 48px !important; }
+    .home-hero-kofi-widget span.kofitext img.kofiimg {
+      width: 24px !important; height: 20px !important; margin-right: 8px !important;
+      margin-bottom: 0 !important;
+    }
+    .home-hero-description {
+      max-width: 510px; margin-top: 0; color: rgba(245,245,245,0.72);
+      font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.7;
+    }
+    .home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+    .home-hero-button {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 22px; border: 1px solid transparent; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 750; text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .home-hero-button:hover { transform: translateY(-2px); }
+    .home-hero-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .home-hero-button-primary { background: #8C8889; color: #FFFFFF; box-shadow: 0 10px 28px rgba(0,0,0,0.24); }
+    .home-hero-button-primary:hover { background: #716D6E; }
+    .home-hero-button-secondary { border-color: rgba(255,255,255,0.22); color: #F7F7F7; background: rgba(255,255,255,0.035); }
+    .home-hero-button-secondary:hover { border-color: rgba(255,255,255,0.52); background: rgba(255,255,255,0.08); }
+    .home-hero-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; color: rgba(245,245,245,0.53); font-size: 0.78rem; }
+    .home-hero-note span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px 0; border-radius: 50%; background: #CFCFD3; }
+    .home-hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-width: 0; }
+    .home-hero-carousel { width: min(100%, 460px); }
+    .home-hero-card {
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.18); border-radius: 18px;
+      background: #171717; box-shadow: 0 32px 90px rgba(0,0,0,0.46);
+      transform: rotate(1deg); opacity: 1;
+      transition: opacity 0.24s ease, transform 0.42s cubic-bezier(.22,.8,.24,1);
+    }
+    .home-hero-card.is-changing { opacity: 0; transform: translateY(10px) scale(0.985); }
+    .home-hero-frame {
+      position: relative; overflow: hidden; aspect-ratio: 1 / 1.08; background: #222;
+    }
+    .home-hero-frame::after {
+      content: ''; position: absolute; inset: 48% 0 0;
+      background: linear-gradient(transparent, rgba(8,9,11,0.54)); pointer-events: none;
+    }
+    .home-hero-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .home-hero-caption {
+      position: absolute; z-index: 1; right: 16px; bottom: 16px; left: 16px;
+      display: flex; flex-direction: column; gap: 4px; padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
+      color: #FFFFFF; background: rgba(12,12,12,0.78); backdrop-filter: blur(12px);
+    }
+    .home-hero-caption span { color: #CFCFD3; font-size: 0.63rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+    .home-hero-caption strong {
+      display: -webkit-box; overflow: hidden; font-size: 0.96rem;
+      -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    }
+    .home-hero-caption small { overflow: hidden; color: rgba(255,255,255,0.72); font-size: 0.76rem; text-overflow: ellipsis; white-space: nowrap; }
+    .home-hero-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; }
+    .home-hero-price { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .home-hero-price span { color: rgba(255,255,255,0.58); font-size: 0.68rem; }
+    .home-hero-price strong { color: #FFFFFF; font-size: 1rem; }
+    .home-hero-buy {
+      min-height: 42px; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+      padding: 0 15px; border: 1px solid var(--purchase-emerald); border-radius: 7px;
+      color: #FFFFFF; background: var(--purchase-emerald); font-family: inherit;
+      font-size: 0.78rem; font-weight: 750; text-decoration: none; cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .home-hero-buy:hover:not(:disabled) { background: var(--purchase-emerald-hover); border-color: var(--purchase-emerald-hover); transform: translateY(-1px); }
+    .home-hero-buy:disabled { opacity: 0.7; cursor: wait; }
+    .home-hero-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+    .home-hero-dots { display: flex; align-items: center; gap: 7px; }
+    .home-hero-dot {
+      width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px;
+      background: rgba(255,255,255,0.3); cursor: pointer; transition: width 0.3s ease, background 0.3s ease;
+    }
+    .home-hero-dot[aria-pressed="true"] { width: 24px; background: #CFCFD3; }
+    .home-hero-arrows { display: flex; gap: 8px; }
+    .home-hero-arrow {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; color: #FFFFFF;
+      background: rgba(255,255,255,0.04); cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .home-hero-arrow:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); }
+    .home-hero-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .home-hero-scroll {
+      position: absolute; right: 0; bottom: 16px; left: 0; z-index: 2;
+      width: fit-content; margin: 0 auto; display: flex; align-items: center; gap: 9px;
+      padding: 7px 12px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+      color: #FFFFFF; background: rgba(18,18,18,0.8); backdrop-filter: blur(8px);
+      font-size: 0.72rem; letter-spacing: 0.04em;
+      text-decoration: none; transition: color 0.2s ease;
+    }
+    .home-hero-scroll:hover { color: #FFFFFF; }
+    .home-hero-scroll svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: home-hero-scroll-down 1.8s ease-in-out infinite; }
+    @keyframes home-hero-scroll-down { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .home-hero-card, .home-hero-button, .home-hero-scroll, .home-hero-scroll svg, .home-hero-dot, .home-hero-buy { animation: none !important; transition: none !important; }
+    }
+
+    @media (min-width: 1241px) {
+      .home-hero-copy { margin-left: clamp(112px, 9vw, 140px); }
+    }
+
+    @media (max-width: 900px) {
+      .home-hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(270px, 0.95fr); gap: 28px; padding: 40px 30px; }
+      .home-hero-logo { width: min(100%, 320px); }
+      .home-hero-carousel { width: min(100%, 420px); }
+    }
 
     .container { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem 5rem; }
     .search-row { display: flex; width: 100%; min-width: 0; gap: 10px; margin-bottom: 1.1rem; }
@@ -243,8 +445,8 @@
     .modal-buy-row { flex: 1; display: flex; gap: 8px; }
     .modal-buy {
       flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: #000000;
-      border: 1px solid #000000; border-radius: 99px; color: #FFFFFF;
+      background: var(--purchase-emerald);
+      border: 1px solid var(--purchase-emerald); border-radius: 99px; color: #FFFFFF;
       font-size: 0.85rem; font-weight: 700; padding: 0.75rem 0.9rem; text-decoration: none;
       transition: background 0.22s, border-color 0.22s, box-shadow 0.22s, transform 0.15s;
       position: relative; overflow: hidden;
@@ -252,61 +454,8 @@
     }
     .modal-buy::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%); transform: translateX(-120%); transition: transform .65s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
     .modal-buy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .modal-buy:hover { background: #8C8889; border-color: #8C8889; box-shadow: 0 12px 26px rgba(0,0,0,0.24); transform: translateY(-3px) scale(1.02); }
+    .modal-buy:hover { background: var(--purchase-emerald-hover); border-color: var(--purchase-emerald-hover); box-shadow: 0 12px 26px rgba(0,0,0,0.24); transform: translateY(-3px) scale(1.02); }
     .modal-buy:hover::after { transform: translateX(120%); }
-    .modal-mp {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      background: #000000;
-      border: 1px solid #000000; border-radius: 99px; color: #FFFFFF;
-      font-size: 0.85rem; font-weight: 700; padding: 0.75rem 0.9rem; text-decoration: none;
-      transition: background 0.22s, border-color 0.22s, box-shadow 0.22s, transform 0.15s;
-      position: relative; overflow: hidden; cursor: pointer; line-height: 1.3;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
-    }
-    .modal-mp-top { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; text-align: center; }
-    .modal-mp svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .modal-mp-sub { font-size: 0.68rem; font-weight: 700; color: #4ade80; }
-    .modal-mp:hover { background: #8C8889; border-color: #8C8889; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transform: translateY(-1px); }
-
-    /* MP Popup */
-    .mp-popup-backdrop {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.75); z-index: 300;
-      align-items: center; justify-content: center; padding: 1rem;
-    }
-    .mp-popup-backdrop.open { display: flex; }
-    .mp-popup {
-      background: var(--surface); border: 1px solid rgba(0,158,227,0.3);
-      border-radius: 16px; padding: 1.8rem 1.5rem;
-      max-width: 340px; width: 100%;
-      display: flex; flex-direction: column; gap: 14px;
-      text-align: center;
-      box-shadow: 0 0 0 1px rgba(0,158,227,0.12), 0 20px 60px rgba(0,0,0,0.55);
-    }
-    .mp-popup-title { font-size: 1rem; font-weight: 700; color: var(--text); }
-    .mp-popup-price { font-size: 1.55rem; font-weight: 800; color: #4ade80; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .mp-popup-original { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; font-weight: 400; }
-    .mp-popup-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.6; }
-    .mp-popup-steps { text-align: left; display: flex; flex-direction: column; gap: 8px; }
-    .mp-popup-step { display: flex; align-items: flex-start; gap: 10px; font-size: 0.81rem; color: var(--text); line-height: 1.5; }
-    .mp-step-num {
-      width: 22px; height: 22px; border-radius: 50%;
-      background: rgba(0,158,227,0.15); border: 1px solid rgba(0,158,227,0.4);
-      color: #38bdf8; font-size: 0.7rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-    }
-    .mp-popup-wa {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.38);
-      border-radius: 10px; padding: 0.75rem 1rem;
-      color: #4ade80; font-size: 0.88rem; font-weight: 700;
-      text-decoration: none; transition: background 0.2s, box-shadow 0.2s;
-    }
-    .mp-popup-wa:hover { background: rgba(37,211,102,0.2); box-shadow: 0 4px 16px rgba(37,211,102,0.2); }
-    .mp-popup-wa svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-    .mp-popup-close { font-size: 0.78rem; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0; transition: color 0.2s; }
-    .mp-popup-close:hover { color: var(--text); }
-
     /* ── NAVBAR ── */
     .navbar {
       position: sticky;
@@ -428,6 +577,31 @@
     }
     .nav-instagram svg, .nav-instagram span { position: relative; z-index: 1; }
     .nav-instagram::after { display: none !important; }
+
+    .nav-pinterest {
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem !important;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-pinterest::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #E60023, #ff5268, #bd081c, #E60023);
+      background-size: 300% 300%;
+      opacity: 0;
+      border-radius: 8px;
+      transition: opacity 0.3s;
+      animation: ig-gradient-move 3s ease infinite paused;
+    }
+    .nav-pinterest:hover { color: #fff !important; }
+    .nav-pinterest:hover::before {
+      opacity: 1;
+      animation-play-state: running;
+    }
+    .nav-pinterest svg, .nav-pinterest span { position: relative; z-index: 1; }
+    .nav-pinterest::after { display: none !important; }
 
     /* Facebook nav btn */
     .nav-facebook {
@@ -796,6 +970,22 @@
       .footer-bottom { grid-template-columns: 1fr; gap: 8px; }
       .footer-note, .footer-utility { grid-column: auto; }
       .about-section { margin: 0 0 0.75rem; padding: 1.25rem; }
+      .home-hero-inner { grid-template-columns: 1fr; gap: 14px; padding: 28px 28px 32px; }
+      .home-hero-logo { width: min(66vw, 285px); margin-bottom: 14px; }
+      .home-hero-description { font-size: 0.98rem; }
+      .home-hero-actions { align-items: center; flex-direction: row; margin-top: 20px; }
+      .home-hero-note { margin-top: 12px; line-height: 1.6; }
+      .home-hero-visual { width: min(100%, 380px); margin: 0 auto; }
+      .home-hero-carousel { width: min(86vw, 450px); }
+      .home-hero-frame { aspect-ratio: 16 / 10; }
+      .home-hero-card { border-radius: 15px; transform: none; }
+      .home-hero-caption { right: 11px; bottom: 11px; left: 11px; padding: 10px 12px; }
+      .home-hero-scroll { bottom: 10px; font-size: 0.67rem; }
+    }
+    @media (max-width: 480px) {
+      .home-hero-inner { padding-right: 22px; padding-left: 22px; }
+      .home-hero-actions { align-items: stretch; flex-direction: column; }
+      .home-hero-button { width: 100%; }
     }
 
     /* ── MOBILE ── */
@@ -881,7 +1071,7 @@
       header h1 { font-size: 1.1rem; }
       .nav-btn { padding: 0.75rem 0.4rem; font-size: 0.74rem; }
       .nav-btn.news-toggle { padding: 0.55rem 0.4rem; }
-      .nav-instagram, .nav-facebook, .nav-telegram { padding: 0.5rem 0.5rem !important; }
+      .nav-instagram, .nav-pinterest, .nav-facebook, .nav-telegram { padding: 0.5rem 0.5rem !important; }
     }
     @media (prefers-reduced-motion: reduce) { .nav-scroll-hint svg { animation: none; } }
 
@@ -1250,8 +1440,8 @@
     .modal-dl {
       flex: 1;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: #000000;
-      border: 1px solid #000000;
+      background: var(--purchase-emerald);
+      border: 1px solid var(--purchase-emerald);
       border-radius: 99px;
       color: #ffffff;
       font-size: 0.88rem; font-weight: 700;
@@ -1262,7 +1452,7 @@
       overflow: hidden;
       box-shadow: 0 1px 4px rgba(0,0,0,0.18);
     }
-    .modal-dl:hover { background: #8C8889; border-color: #8C8889; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transform: translateY(-1px); }
+    .modal-dl:hover { background: var(--purchase-emerald-hover); border-color: var(--purchase-emerald-hover); box-shadow: 0 2px 8px rgba(0,0,0,0.25); transform: translateY(-1px); }
     .modal-dl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.22s; }
     .modal-dl-soon {
       background: rgba(0,0,0,0.07) !important;
@@ -1285,8 +1475,8 @@
       pointer-events: none;
     }
     .modal-dl:hover {
-      background: #8C8889;
-      border-color: #8C8889;
+      background: var(--purchase-emerald-hover);
+      border-color: var(--purchase-emerald-hover);
       box-shadow: 0 0 0 1px rgba(74,222,128,0.35), 0 6px 20px rgba(74,222,128,0.25);
       color: #ffffff;
     }
@@ -1549,9 +1739,10 @@
     .card.v2 .v2-stat svg { width: 14px; height: 14px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 1px; }
     .card.v2 .v2-stat b { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.1; }
     .card.v2 .v2-stat span { font-size: 0.66rem; color: var(--muted); }
-    .card.v2 .v2-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .card.v2 .v2-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
     .card.v2 .v2-kind { font-size: 0.7rem; color: var(--muted); }
-    .card.v2 .v2-btn { background: #000000; color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 0.8rem 1.35rem; border-radius: 9px; white-space: nowrap; }
+    .card.v2 .v2-btn { background: var(--purchase-emerald); color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 0.8rem 1.35rem; border-radius: 9px; white-space: nowrap; }
+    .card.v2 .v2-btn.v2-btn-purchase { margin-left: auto; }
 
     /* ══ MODAL V2 — diseño unificado para modelos descargables ══ */
     #m2 { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.85); overflow: auto; padding: 2.5vh 1rem; }
@@ -1651,21 +1842,22 @@
 
     /* pie con botones */
     .m2-footer { border-top: 1px solid var(--border2); padding: 16px 18px 13px; background: var(--surface); flex-shrink: 0; }
-    .m2-pay { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m2-pay { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .m2-pay.one { grid-template-columns: 1fr; }
     .m2-pill { background: #000000; color: #FFFFFF; border-radius: 99px; min-height: 56px; padding: 8px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-align: center; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .2s; }
     .m2-pill:hover { background: #8C8889; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,0.25); }
     .m2-pill:active { transform: translateY(0) scale(.985); }
     .m2-pill.m2-pill-disabled { cursor: not-allowed; opacity: .62; }
     .m2-pill.m2-pill-disabled:hover { background: #000000; transform: none; box-shadow: none; }
-    .m2-pill.m2-buy { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .2s; }
+    .m2-pill.m2-buy { position: relative; overflow: hidden; background: var(--purchase-emerald); color: #FFFFFF; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .2s; }
     .m2-pill.m2-buy::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%); transform: translateX(-120%); transition: transform .65s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-    .m2-pill.m2-buy:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 26px rgba(0,0,0,0.24); }
+    .m2-pill.m2-buy:hover { background: var(--purchase-emerald-hover); transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 26px rgba(0,0,0,0.24); }
     .m2-pill.m2-buy:hover::after { transform: translateX(120%); }
     .m2-pill.m2-buy:active { transform: translateY(0) scale(.985); }
     .m2-pill small { font-size: 0.72rem; font-weight: 600; color: #4fb86f; }
     .m2-pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .m2-pill.dl { flex-direction: row; gap: 9px; }
+    .m2-pill.dl { flex-direction: row; gap: 9px; background: var(--purchase-emerald); color: #FFFFFF; }
+    .m2-pill.dl:hover { background: var(--purchase-emerald-hover); }
     .m2-secure { display: flex; align-items: center; gap: 6px; margin-top: 11px; font-size: 0.76rem; color: var(--muted); }
     .m2-secure svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
@@ -1769,13 +1961,11 @@
   .dark-theme .card.v2 .v2-kind { color: var(--muted); }
   .dark-theme .card.v2 .v2-stat { background: var(--surface2); border-color: var(--border2); }
   .dark-theme .card.v2 .v2-stat svg { stroke: var(--muted); }
-  .dark-theme .card.v2 .v2-btn { background: var(--surface2); color: var(--text); }
   .dark-theme .modal-buy,
-  .dark-theme .modal-mp,
-  .dark-theme .modal-dl { background: var(--surface2); border-color: var(--border2); }
-  .dark-theme .modal-buy:hover,
-  .dark-theme .modal-mp:hover,
-  .dark-theme .modal-dl:hover { background: var(--surface); border-color: var(--border2); }
+  .dark-theme .modal-dl { background: var(--purchase-emerald); border-color: var(--purchase-emerald); }
+  .dark-theme .modal-buy { background: var(--purchase-emerald); border-color: var(--purchase-emerald); color: #FFFFFF; }
+  .dark-theme .modal-buy:hover { background: var(--purchase-emerald-hover); border-color: var(--purchase-emerald-hover); }
+  .dark-theme .modal-dl:hover { background: var(--purchase-emerald-hover); border-color: var(--purchase-emerald-hover); }
   .dark-theme .modal-top-close,
   .dark-theme .modal-scroll-hint,
   .dark-theme .arrow-btn,
@@ -1823,8 +2013,10 @@
   .dark-theme .m2-update-dl { color: var(--text); }
   .dark-theme .m2-contact:hover { background: var(--surface2); border-color: var(--border2); color: var(--text); }
   .dark-theme .m2-stat svg { stroke: var(--muted); }
-  .dark-theme .m2-pill { background: var(--surface2); }
-  .dark-theme .m2-pill:hover { background: var(--surface); }
+  .dark-theme .m2-pill:not(.m2-buy):not(.dl) { background: var(--surface2); }
+  .dark-theme .m2-pill:not(.m2-buy):not(.dl):hover { background: var(--surface); }
+  .dark-theme .m2-pill.m2-buy { background: var(--purchase-emerald); color: #FFFFFF; }
+  .dark-theme .m2-pill.m2-buy:hover { background: var(--purchase-emerald-hover); }
   .dark-theme .m2-expand:hover { background: var(--surface2); color: var(--text); }
   .dark-theme .modal-contact:hover { border-color: var(--border2); }
 </style>
@@ -1902,19 +2094,77 @@
   </div>
 </div>
 
-<div class="header-wrap">
-  <canvas id="poly-canvas"></canvas>
-  <header>
-    <div class="logo">
-      <img src="imgs/log23.png" alt="Logo de MW3 Motorsport Papercraft" width="220" height="220" loading="eager" fetchpriority="high" decoding="async">
+<h1 class="visually-hidden">Papercraft de automovilismo: modelos de Fórmula 1, GT3, cascos y figuras de MW3</h1>
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero-inner">
+    <div class="home-hero-copy">
+      <h2 class="visually-hidden" id="home-hero-title">MW3 Motorsport Papercraft</h2>
+      <img class="home-hero-logo" src="imgs/log23-hero-outline.png" alt="Logo de MW3">
+      <p class="home-hero-description">Modelos de automovilismo en papercraft, listos para imprimir, armar y coleccionar.</p>
+      <div class="home-hero-actions">
+        <a class="home-hero-button home-hero-button-primary" href="#section-inicio" onclick="showSection('inicio', null, false)">
+          Explorar modelos
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="home-hero-button home-hero-button-secondary" href="https://ko-fi.com/c/44c28d6b5c" target="_blank" rel="noopener noreferrer">
+          Encargar un modelo
+        </a>
+      </div>
+      <p class="home-hero-note"><span>Opciones gratuitas y premium</span><span>Detalles y formatos en cada modelo</span></p>
+      <div class="home-hero-trust">
+        <span>Compras seguras vía</span>
+        <div class="home-hero-kofi-widget" id="home-hero-kofi-widget">
+          <a class="home-hero-kofi-logo" href="https://ko-fi.com/I4G421Y1P6" target="_blank" rel="noopener noreferrer" aria-label="Ko-fi">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#FF5E5B" d="M5 8h17v11a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7V8Zm17 3h2a4 4 0 1 1 0 8h-2v-3h2a1 1 0 1 0 0-2h-2v-3Z"/>
+              <path fill="#FFFFFF" d="M13.5 12.2c-1.6-1.9-4.6-.4-3.5 1.9.8 1.6 3.5 3.5 3.5 3.5s2.7-1.9 3.5-3.5c1.1-2.3-1.9-3.8-3.5-1.9Z"/>
+            </svg>
+            <strong>Ko-fi</strong>
+          </a>
+        </div>
+      </div>
     </div>
-    <h1 class="visually-hidden">Papercraft de automovilismo: modelos de Fórmula 1, GT3, cascos y figuras de MW3</h1>
-    <div class="f1-blueprint">
-      <canvas id="f1-canvas"></canvas>
+    <div class="home-hero-visual">
+      <div class="home-hero-carousel" role="region" aria-roledescription="carrusel" aria-label="Modelos premium destacados">
+        <article class="home-hero-card" id="home-hero-card" role="group" aria-roledescription="diapositiva" aria-label="Modelo premium destacado">
+          <figure class="home-hero-frame">
+            <img id="home-hero-image" src="imgs/GMH1.png" alt="Modelo papercraft Formula Academy de Alisha Palmowski" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async">
+            <figcaption class="home-hero-caption">
+              <span id="home-hero-category">Modelo premium</span>
+              <strong id="home-hero-name">Formula Academy · Rodin Motorsport</strong>
+              <small id="home-hero-detail">Alisha Palmowski · 2025 · 1:18</small>
+            </figcaption>
+          </figure>
+          <div class="home-hero-card-footer">
+            <div class="home-hero-price">
+              <span>Descarga digital</span>
+              <strong id="home-hero-price">USD $6.50</strong>
+            </div>
+            <button class="home-hero-buy" id="home-hero-buy" type="button" onclick="openHomeHeroModel()" aria-label="Ver ficha completa de Formula Academy de Alisha Palmowski" disabled>
+              Comprar
+            </button>
+          </div>
+        </article>
+        <div class="home-hero-carousel-controls">
+          <div class="home-hero-dots" id="home-hero-dots" aria-label="Elegir modelo destacado"></div>
+          <div class="home-hero-arrows">
+            <button class="home-hero-arrow" type="button" aria-label="Ver modelo anterior" onclick="changeHomeHeroSlide(-1)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+            <button class="home-hero-arrow" type="button" aria-label="Ver modelo siguiente" onclick="changeHomeHeroSlide(1)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-  </header>
-</div>
-<div class="mw3-accent-line"></div>
+  </div>
+  <a class="home-hero-scroll" href="#section-inicio">
+    <span>Deslizá para descubrir más modelos</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+  </a>
+</section>
 
 <!-- NAVBAR -->
 <nav class="navbar">
@@ -1942,6 +2192,12 @@
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
       </svg>
       <span>Instagram</span>
+    </a>
+    <a class="nav-btn nav-pinterest" href="https://ar.pinterest.com/MW3paper" target="_blank" rel="noopener noreferrer" aria-label="MW3 en Pinterest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14">
+        <path d="M12.04 2C6.58 2 3.7 5.91 3.7 9.16c0 1.97.75 3.73 2.37 4.38.27.11.51 0 .59-.29.05-.2.18-.7.24-.91.08-.29.05-.39-.17-.65-.47-.56-.77-1.29-.77-2.32 0-2.99 2.23-5.67 5.81-5.67 3.17 0 4.91 1.94 4.91 4.53 0 3.41-1.51 6.29-3.75 6.29-1.24 0-2.17-1.03-1.87-2.29.36-1.5 1.07-3.12 1.07-4.2 0-.97-.52-1.78-1.6-1.78-1.27 0-2.29 1.31-2.29 3.07 0 1.12.38 1.87.38 1.87l-1.53 6.49c-.45 1.9-.07 4.23-.04 4.47.02.14.17.18.25.07.11-.13 1.67-2.07 2.19-3.91.15-.52.86-3.34.86-3.34.42.8 1.65 1.51 2.96 1.51 3.9 0 6.56-3.55 6.56-8.3C21.67 5.44 17.85 2 12.04 2z"/>
+      </svg>
+      <span>Pinterest</span>
     </a>
     <a class="nav-btn nav-facebook" href="https://www.facebook.com/profile.php?id=61566660821624" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
@@ -2236,16 +2492,6 @@
    ║  · file: tu link de Ko-fi ("https://ko-fi.com/...") ║
    ║  · price: 15              (precio base en USD)      ║
    ║  · priceCurrency: "USD"   (opcional, default USD)   ║
-   ║  · mpDiscount: 15         (% off pagando con MP)     ║
-   ║  · mpFinalPriceLabel: "$X ARS" (opcional: si el      ║
-   ║     precio final con MP no es un simple % en USD,   ║
-   ║     ej. precio fijo en pesos, va este texto tal cual)║
-   ║  · mpBadgeLabel: "..."    (opcional: texto del badge ║
-   ║     de descuento; si no lo ponés, se usa "X% OFF"    ║
-   ║     calculado con mpDiscount)                        ║
-   ║  · mpPaymentLink: "..."   (opcional: link de pago    ║
-   ║     fijo de Mercado Pago; si lo ponés, el botón va   ║
-   ║     directo ahí en vez de abrir el paso por WhatsApp)║
    ║  · isCasco: true          (opcional: agrega el badge ║
    ║     naranja "Casco" en vez del de escala/temporada)  ║
    ║                                                      ║
@@ -2262,7 +2508,7 @@
    ║  Podés poner 1 o varias. Si el modelo no tiene        ║
    ║  "updates", simplemente no aparece el botón en la    ║
    ║  ficha — no hace falta tocar index.html.             ║
-   ║  Los botones de Ko-fi y Mercado Pago se arman solos ║
+   ║  Los botones de compra y descarga se arman solos    ║
    ║  con esos datos — NO hace falta tocar index.html.    ║
    ║                                                      ║
    ║  VISTA PREVIA EN PEPAKURA (opcional, cualquier       ║
@@ -2295,6 +2541,15 @@ let latestModels = [];
 let mw3AboutOpen = false;
 const MW3_ABOUT_TITLE = 'MW3 — Motorsport, reimagined in papercraft.';
 const MW3_LATEST_MODELS_LIMIT = 4;
+const MW3_HOME_HERO_SLIDE_LIMIT = 5;
+const MW3_HOME_HERO_ROTATION_MS = 5500;
+let homeHeroSlides = [];
+let homeHeroIndex = 0;
+let homeHeroTimer = null;
+let homeHeroTransitionTimeout = null;
+let homeHeroRenderToken = 0;
+let homeHeroPaused = false;
+let homeHeroInView = true;
 const MW3_ABOUT_PARAGRAPHS = [
   'Mi nombre es Máximo, soy de Formosa, una ciudad al norte de Argentina, y MW3 es mi proyecto personal, un espacio donde comparto exclusivamente modelos de papercraft diseñados y desarrollados por mí, inspirados en el mundo del automovilismo.',
   'Este proyecto nace de mi pasión por el motorsport y de la ambición de llevar el papercraft mucho más allá de lo convencional. Busco crear modelos que alcancen un alto nivel de realismo, precisión y calidad, utilizando técnicas propias, investigación constante y herramientas desarrolladas internamente para perfeccionar cada etapa del diseño y la construcción.',
@@ -2303,6 +2558,180 @@ const MW3_ABOUT_PARAGRAPHS = [
   'Al mismo tiempo, quiero aportar muchísimo a la comunidad de papercraft de automovilismo, compartiendo mis creaciones, explorando nuevas posibilidades y contribuyendo al crecimiento de una disciplina que todavía tiene un enorme potencial por descubrir.',
   'MW3 es un proyecto en constante evolución, impulsado por la pasión, la creatividad y la búsqueda permanente de superar los límites de lo que se puede construir con papel.'
 ];
+
+function updateHomeHeroCard(index, animate) {
+  const card = document.getElementById('home-hero-card');
+  const image = document.getElementById('home-hero-image');
+  const dots = document.getElementById('home-hero-dots');
+  if (!card || !image || !dots || !homeHeroSlides.length) return;
+
+  homeHeroIndex = (index + homeHeroSlides.length) % homeHeroSlides.length;
+  const slide = homeHeroSlides[homeHeroIndex];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const token = ++homeHeroRenderToken;
+
+  dots.querySelectorAll('.home-hero-dot').forEach((dot, dotIndex) => {
+    dot.setAttribute('aria-pressed', String(dotIndex === homeHeroIndex));
+  });
+
+  if (homeHeroTransitionTimeout !== null) {
+    window.clearTimeout(homeHeroTransitionTimeout);
+    homeHeroTransitionTimeout = null;
+  }
+
+  const applySlide = () => {
+    if (token !== homeHeroRenderToken) return;
+    image.src = slide.image;
+    image.alt = `${slide.name} — ${slide.category.toLowerCase()} de papercraft para armar`;
+    document.getElementById('home-hero-name').textContent = slide.name;
+    document.getElementById('home-hero-detail').textContent = slide.detail;
+    document.getElementById('home-hero-category').textContent = slide.category;
+    document.getElementById('home-hero-price').textContent = slide.price;
+    const buyButton = document.getElementById('home-hero-buy');
+    buyButton.textContent = 'Comprar';
+    buyButton.setAttribute('aria-label', `Ver ficha completa de ${slide.name}`);
+    card.setAttribute('aria-label', `${slide.category} destacado: ${slide.name}`);
+    window.requestAnimationFrame(() => card.classList.remove('is-changing'));
+  };
+
+  if (animate && !reducedMotion) {
+    card.classList.add('is-changing');
+    homeHeroTransitionTimeout = window.setTimeout(() => {
+      homeHeroTransitionTimeout = null;
+      const preloadedImage = new Image();
+      preloadedImage.onload = applySlide;
+      preloadedImage.onerror = () => {
+        console.error(`No se pudo cargar la imagen del modelo destacado: ${slide.image}`);
+        if (token === homeHeroRenderToken) card.classList.remove('is-changing');
+      };
+      preloadedImage.src = slide.image;
+    }, 240);
+    return;
+  }
+
+  const preloadedImage = new Image();
+  preloadedImage.onload = applySlide;
+  preloadedImage.onerror = () => {
+    console.error(`No se pudo cargar la imagen del modelo destacado: ${slide.image}`);
+    if (token === homeHeroRenderToken) card.classList.remove('is-changing');
+  };
+  preloadedImage.src = slide.image;
+}
+
+function openHomeHeroModel() {
+  const slide = homeHeroSlides[homeHeroIndex];
+  if (!slide || !Number.isInteger(slide.modelIndex)) {
+    console.error('No se pudo abrir la ficha del modelo destacado.');
+    return;
+  }
+  openModal(slide.modelIndex);
+}
+
+function changeHomeHeroSlide(direction) {
+  if (homeHeroSlides.length < 2) return;
+  updateHomeHeroCard(homeHeroIndex + direction, true);
+  restartHomeHeroTimer();
+}
+
+function restartHomeHeroTimer() {
+  if (homeHeroTimer !== null) window.clearInterval(homeHeroTimer);
+  homeHeroTimer = null;
+  if (homeHeroSlides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  homeHeroTimer = window.setInterval(() => {
+    if (!homeHeroPaused && homeHeroInView && !document.hidden) changeHomeHeroSlide(1);
+  }, MW3_HOME_HERO_ROTATION_MS);
+}
+
+function initHomeHeroCarousel() {
+  const dots = document.getElementById('home-hero-dots');
+  const carousel = document.querySelector('.home-hero-carousel');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!dots || !carousel) return;
+
+  const featuredNames = new Set();
+  const premiumCandidates = models.filter(model => {
+    if (
+      !model.isPremium ||
+      model.isCommission ||
+      !model.name ||
+      featuredNames.has(model.name) ||
+      !Array.isArray(model.imgs) ||
+      !model.imgs[0] ||
+      !model.imgs[0].startsWith('imgs/') ||
+      typeof model.file !== 'string' ||
+      !model.file.startsWith('https://') ||
+      !Number.isFinite(Number(model.price)) ||
+      Number(model.price) <= 0
+    ) return false;
+    featuredNames.add(model.name);
+    return true;
+  });
+  const isFigureModel = model => {
+    const name = model.name.toLowerCase();
+    const kind = String((model.cardV2 && model.cardV2.kind) || '').toLowerCase();
+    return name.startsWith('figura') || kind.includes('figura');
+  };
+  const featuredModels = [
+    ...premiumCandidates.filter(model => !model.isCasco && !isFigureModel(model)).slice(0, Math.max(0, MW3_HOME_HERO_SLIDE_LIMIT - 2)),
+    premiumCandidates.find(model => model.isCasco),
+    premiumCandidates.find(isFigureModel)
+  ].filter(Boolean);
+  const selectedModels = new Set(featuredModels);
+  premiumCandidates.forEach(model => {
+    if (featuredModels.length < MW3_HOME_HERO_SLIDE_LIMIT && !selectedModels.has(model)) {
+      featuredModels.push(model);
+      selectedModels.add(model);
+    }
+  });
+
+  homeHeroSlides = featuredModels.slice(0, MW3_HOME_HERO_SLIDE_LIMIT).map(model => {
+    const meta = model.meta || {};
+    const detail = [meta.Piloto, meta.Escala || model.scale, meta.Evento || meta.Temporada || meta.Edición].filter(Boolean).join(' · ');
+    return {
+      name: model.name,
+      category: model.isCasco ? 'Casco premium' : isFigureModel(model) ? 'Figura premium' : 'Modelo premium',
+      detail: detail || (model.tags || []).slice(0, 3).join(' · '),
+      image: model.imgs[0],
+      price: getPricing(model).originalPrice,
+      modelIndex: models.indexOf(model)
+    };
+  });
+
+  if (!homeHeroSlides.length) return;
+  const buyButton = document.getElementById('home-hero-buy');
+  if (buyButton) buyButton.disabled = false;
+
+  const fragment = document.createDocumentFragment();
+  homeHeroSlides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'home-hero-dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Ver modelo destacado: ${slide.name}`);
+    dot.setAttribute('aria-pressed', String(index === 0));
+    dot.addEventListener('click', () => {
+      updateHomeHeroCard(index, true);
+      restartHomeHeroTimer();
+    });
+    fragment.appendChild(dot);
+  });
+  dots.replaceChildren(fragment);
+  updateHomeHeroCard(0, false);
+
+  carousel.addEventListener('mouseenter', () => { homeHeroPaused = true; });
+  carousel.addEventListener('mouseleave', () => { homeHeroPaused = false; });
+  carousel.addEventListener('focusin', () => { homeHeroPaused = true; });
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) homeHeroPaused = false;
+  });
+  document.addEventListener('visibilitychange', restartHomeHeroTimer);
+  reducedMotion.addEventListener('change', restartHomeHeroTimer);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      homeHeroInView = entries[0].isIntersecting;
+    }).observe(document.querySelector('.home-hero'));
+  }
+  restartHomeHeroTimer();
+}
 
 function resolveLatestModels() {
   const seenNames = new Set();
@@ -2339,28 +2768,19 @@ const starIcon = `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9
 const shieldIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`;
 
 /* ── PRICING — 100% derivado de models.json ──────────────────────────
-   Para que una livery premium funcione con los botones de Ko-fi y
-   Mercado Pago, en models.json alcanza con poner en ese modelo:
+   Para que una publicación premium funcione con Ko-fi,
+   en models.json alcanza con poner en ese modelo:
      "isPremium": true,
      "file": "https://ko-fi.com/s/TU-LINK",
      "price": 15,            → precio base en priceCurrency (por defecto USD)
-     "priceCurrency": "USD", → opcional, default "USD"
-     "mpDiscount": 15        → % de descuento pagando con Mercado Pago (default 15)
-   Opcional: "mpFinalPriceLabel": "$15.000 ARS" → si el precio final con MP
-   no es un simple % del precio en USD (ej. precio fijo en pesos), poné acá
-   el texto final y se muestra tal cual en vez de calcularlo.
+     "priceCurrency": "USD"  → opcional, default "USD"
    NO hace falta tocar index.html ni agregar nada acá para que un modelo
    nuevo premium funcione — todo se arma solo a partir de estos campos. ── */
 function getPricing(m) {
   const currency = m.priceCurrency || 'USD';
   const price = typeof m.price === 'number' ? m.price : (parseFloat(m.price) || 15);
-  const discount = typeof m.mpDiscount === 'number' ? m.mpDiscount : 15;
   const originalPrice = `${currency} $${price}`;
-  const finalPrice = m.mpFinalPriceLabel || `${currency} $${(price * (1 - discount / 100)).toFixed(2)}`;
-  // Si no se definió mpDiscount explícito (ej: precio final fijo en otra moneda),
-  // no inventamos un % — se puede pasar "mpBadgeLabel" con el texto exacto a mostrar.
-  const badge = m.mpBadgeLabel || `${discount}% OFF`;
-  return { currency, price, discount, originalPrice, finalPrice, badge };
+  return { currency, price, originalPrice };
 }
 
 function buildMiniCard(m, idx) {
@@ -2385,7 +2805,7 @@ function buildMiniCard(m, idx) {
       <div class="card-desc">${m.desc}</div>
       <div class="card-price-row">
         <span class="card-price-tag free">Gratis</span>
-        <span class="card-price-cta">Ver y descargar →</span>
+        <span class="card-price-cta">Descargar gratis</span>
       </div>
     </div>
   </div>`;
@@ -2417,12 +2837,15 @@ function getPublicationTitle(m) {
   const tags = m.tags || [];
   const meta = m.meta || {};
   const fullTitle = m.name || '';
+  const sourceTitle = m.sourceName || fullTitle;
   const pilot = meta.Piloto || meta.Pilotos;
 
-  if (pilot && (m.isCasco || tags.some(tag => /^casco$/i.test(tag)) || /^casco\b/i.test(fullTitle))) {
-    return `${/^pack\b/i.test(fullTitle) ? 'Pack ' : ''}Casco ${pilot}`;
+  if (pilot && (m.isCasco || tags.some(tag => /^casco$/i.test(tag)) || /^casco\b/i.test(sourceTitle))) {
+    const helmetLabel = window.MW3I18n && window.MW3I18n.getLanguage() === 'en' ? 'Helmet' : 'Casco';
+    return `${/^pack\b/i.test(sourceTitle) ? 'Pack ' : ''}${helmetLabel} ${pilot}`;
   }
-  if (pilot && (/figura de piloto/i.test(fullTitle) || tags.some(tag => /^figura$/i.test(tag)))) {
+  if (pilot && (/figura de piloto/i.test(sourceTitle) || tags.some(tag => /^figura$/i.test(tag)))) {
+    if (window.MW3I18n && window.MW3I18n.getLanguage() === 'en') return `Driver figure ${pilot}`;
     return `Figura de ${pilot}`;
   }
 
@@ -2489,10 +2912,13 @@ function buildCardV2(m, idx) {
     priceLabel = 'Próximamente';
   } else if (m.isPremium) {
     const p = getPricing(m);
-    priceLabel = `${p.currency} ${String(p.price).replace('.', ',')}`;
+    priceLabel = p.originalPrice;
   } else {
     priceLabel = 'Gratis';
   }
+  const purchaseAvailable = m.isPremium && typeof m.file === 'string' && m.file !== '#';
+  const priceAction = purchaseAvailable ? `Comprar ${priceLabel}` : m.file === '#' ? 'Próximamente' : 'Descargar gratis';
+  const priceActionClass = purchaseAvailable ? ' v2-btn-purchase' : '';
   const stat = (key, value, label) =>
     `<div class="v2-stat">${v2Icons[key]}<b>${value}</b><span>${label}</span></div>`;
   return `<div class="card v2 ${m.cardClass||''}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="Ver detalle de ${m.name}">
@@ -2508,7 +2934,7 @@ function buildCardV2(m, idx) {
       </div>
       <div class="v2-foot">
         <span class="v2-kind">${kind}</span>
-        <span class="v2-btn">${priceLabel} →</span>
+        <span class="v2-btn${priceActionClass}">${priceAction}</span>
       </div>
     </div>
   </div>`;
@@ -2549,7 +2975,7 @@ function buildCard(m) {
   } else {
     actionBtn = `<div class="card-price-row">
         <span class="card-price-tag free">Gratis</span>
-        <span class="card-price-cta">Ver y descargar →</span>
+        <span class="card-price-cta">Descargar gratis</span>
       </div>`;
   }
 
@@ -2940,11 +3366,9 @@ function openModalV2(m, idx) {
     const p = getPricing(m);
     const buttonPrice = m.exactPriceOnBuyButton
       ? `${p.currency} ${Number(p.price).toFixed(2)}`
-      : `$${Math.floor(p.price)}`;
-    const mpFinal = String(p.finalPrice).replace(/^([A-Z]{3}) \$/, '$1 ');
-    footer = `<div class="m2-pay">
+      : p.originalPrice;
+    footer = `<div class="m2-pay one">
         <a class="m2-pill m2-buy" href="${m.file}" target="_blank" rel="noopener noreferrer" aria-label="Comprar por ${buttonPrice}; verificá el total final en Ko-fi"><span>Comprar ${buttonPrice}</span></a>
-        <div class="m2-pill" onclick="handleMpClick(${idx})" role="button" tabindex="0" aria-label="Pagar con Mercado Pago, ${p.badge}"><span>Mercado Pago</span><small>${p.badge} · ${mpFinal}</small></div>
       </div>
       <div class="m2-secure">${shieldIcon} Pago seguro · Descarga al instante y correo con enlace</div>`;
   } else {
@@ -3107,6 +3531,8 @@ window.addEventListener('resize', updateLegacyModalScrollHint);
 
 function openModal(idx) {
   const m = models[idx];
+  document.body.dataset.activeModelName = m.name;
+  document.body.dataset.activeModelCategory = getCategory(m);
   if (!m.isCommission) { openModalV2(m, idx); return; }
   const modalBox = document.getElementById('modal-box');
   modalBox.scrollTop = 0;
@@ -3202,8 +3628,7 @@ function openModal(idx) {
     </a>`;
   } else if (m.isPremium) {
     const p = getPricing(m);
-    const buttonPrice = `$${Math.floor(p.price)}`;
-    const mpSub = `${p.badge} &nbsp;·&nbsp; ${p.finalPrice}`;
+    const buttonPrice = p.originalPrice;
     dlBtn.outerHTML = `<div id="modal-dl" style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;">
       <div class="modal-buy-row">
         <a class="modal-buy" href="${m.file}" target="_blank" rel="noopener noreferrer" aria-label="Comprar por ${buttonPrice}; verificá el total final en Ko-fi">
@@ -3213,13 +3638,6 @@ function openModal(idx) {
             <span style="font-size:0.65rem;font-weight:500;color:rgba(255,255,255,0.65);">vía Ko-fi</span>
           </span>
         </a>
-        <div class="modal-mp" onclick="handleMpClick(${idx})" role="button" tabindex="0" aria-label="Comprar por Mercado Pago con ${p.badge}, solo Argentina">
-          <div class="modal-mp-top">
-            <span style="font-size:1rem;line-height:1;">🇦🇷</span>
-            Mercado Pago <span style="font-weight:500;color:rgba(255,255,255,0.65);font-size:0.72rem;">(solo Argentina)</span>
-          </div>
-          <div class="modal-mp-sub">${mpSub}</div>
-        </div>
       </div>
       <div style="font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:6px;">
         ${shieldIcon.replace('viewBox="0 0 24 24"','viewBox="0 0 24 24" width="13" height="13"')}
@@ -3410,7 +3828,7 @@ function loadMoreCategory(category) {
 function getCategory(m) {
   if (m.isCommission) return 'otros';
   const tags = m.tags || [];
-  const name = (m.name || '').toLowerCase();
+  const name = (m.sourceName || m.name || '').toLowerCase();
   if (m.isCasco || tags.some(t => t.toLowerCase() === 'casco')) return 'cascos';
   if (tags.some(t => t.toLowerCase() === 'piloto') || name.includes('figura')) return 'figuras';
   if (tags.some(t => t.toLowerCase().includes('trofeo')) || name.includes('trofeo')) return 'otros';
@@ -3445,10 +3863,14 @@ function filter() {
 }
 
 fetch('models.json')
-  .then(r => r.json())
+  .then(r => {
+    if (!r.ok) throw new Error(`No se pudo cargar models.json: ${r.status}`);
+    return r.json();
+  })
   .then(data => {
     models = data;
     latestModels = resolveLatestModels();
+    initHomeHeroCarousel();
     renderInspirationGallery();
     filter();
   })
@@ -3516,68 +3938,9 @@ function closeLightbox(e) {
   document.body.style.overflow = '';
 }
 
-document.addEventListener('keydown', e => { if(e.key==='Escape') { closeModal(); closeLightbox(); closeMpPopup(); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape') { closeModal(); closeLightbox(); } });
 
-/* ── MERCADO PAGO POPUP ──────────────────────────────────────────────
-   Ya no hay un objeto con los datos "a mano" por modelo: todo se arma
-   solo con getPricing(m) a partir de lo que pusiste en models.json
-   (price, priceCurrency, mpDiscount, mpFinalPriceLabel). Para un modelo
-   nuevo premium no hay que tocar nada acá. ── */
-/* ── MERCADO PAGO ──────────────────────────────────────────────────
-   Si el modelo tiene "mpPaymentLink" en models.json (un Link de Pago
-   fijo creado desde tu cuenta de Mercado Pago), el botón va DIRECTO
-   a ese link, sin pasar por WhatsApp — el cliente paga solo.
-   Si no lo tiene, se abre el popup con el flujo por WhatsApp de
-   siempre. Para activar el link directo en un modelo, alcanza con
-   agregarle en models.json:
-     "mpPaymentLink": "https://link.mercadopago.com.ar/tu-link"
-   No hace falta tocar index.html. ── */
-function handleMpClick(idx) {
-  const m = models[idx];
-  if (m && m.mpPaymentLink) {
-    window.open(m.mpPaymentLink, '_blank', 'noopener,noreferrer');
-  } else {
-    openMpPopup(idx);
-  }
-}
-
-function openMpPopup(idx) {
-  const m = models[idx];
-  if (!m) return;
-  const p = getPricing(m);
-  const waText = encodeURIComponent(
-    `Hola! Quiero comprar el PDF de ${m.name} con el ${p.discount}% de descuento por Mercado Pago 🏁`
-  );
-  const box = document.getElementById('mp-popup-box');
-  box.innerHTML = `
-    <div class="mp-popup-title">💳 Pago con Mercado Pago</div>
-    <div class="mp-popup-price">
-      <span class="mp-popup-original">Precio regular: ${p.originalPrice}</span>
-      ${p.finalPrice}
-      <span style="font-size:0.72rem;font-weight:600;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#4ade80;border-radius:99px;padding:2px 10px;margin-top:2px;">${p.badge} pagando por MP</span>
-    </div>
-    <div class="mp-popup-desc">Escribime por WhatsApp, te paso el link de pago de Mercado Pago y en cuanto acredite te mando el PDF al instante.</div>
-    <div class="mp-popup-steps">
-      <div class="mp-popup-step"><div class="mp-step-num">1</div><span>Escribime indicando que querés el ${m.name}</span></div>
-      <div class="mp-popup-step"><div class="mp-step-num">2</div><span>Te mando el link de pago de Mercado Pago por ${p.finalPrice}</span></div>
-      <div class="mp-popup-step"><div class="mp-step-num">3</div><span>Confirmado el pago, recibís el PDF en segundos ✅</span></div>
-    </div>
-    <a class="mp-popup-wa" href="https://wa.me/543704745551?text=${waText}" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Escribirme por WhatsApp
-    </a>
-    <button class="mp-popup-close" onclick="closeMpPopup()">Cerrar</button>
-  `;
-  document.getElementById('mp-popup').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeMpPopup(e) {
-  if (e && document.getElementById('mp-popup-box').contains(e.target)) return;
-  document.getElementById('mp-popup').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-/* ── GATITO "PASTINA" ── */
+/* ?? GATITO "PASTINA" ?? */
 function togglePastina() {
   document.getElementById('gato-wrap').classList.toggle('open');
   document.getElementById('pastina-toggle').classList.toggle('open');
@@ -3688,6 +4051,7 @@ if (faqList) {
 /* ── POLYGON WIREFRAME ANIMATION ── */
 (function() {
   const canvas = document.getElementById('poly-canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const POINT_COUNT = 55;
   const CONNECTION_DIST = 160;
@@ -3887,13 +4251,6 @@ if (faqList) {
   if (el) el.textContent = count.toLocaleString('es-AR');
 })();
 </script>
-
-<!-- MERCADO PAGO POPUP -->
-<div class="mp-popup-backdrop" id="mp-popup" onclick="closeMpPopup(event)">
-  <div class="mp-popup" id="mp-popup-box">
-    <!-- contenido inyectado dinámicamente por openMpPopup() -->
-  </div>
-</div>
 
 <!-- PROX LIGHTBOX -->
 <div class="lightbox-backdrop" id="prox-lightbox" onclick="closeProxLightbox(event)">

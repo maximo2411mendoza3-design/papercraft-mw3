@@ -618,8 +618,6 @@
     "isCasco": true,
     "price": 4.25,
     "priceCurrency": "USD",
-    "mpFinalPriceLabel": "$5.000 ARS",
-    "mpBadgeLabel": "Precio con Mercado Pago",
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -666,9 +664,7 @@
     "isPremium": true,
     "isCasco": true,
     "price": 4.25,
-    "priceCurrency": "USD",
-    "mpFinalPriceLabel": "$5.000 ARS",
-    "mpBadgeLabel": "Precio con Mercado Pago"
+    "priceCurrency": "USD"
   },
   {
     "name": "Casco Max Verstappen — Red Bull Racing",
@@ -706,9 +702,7 @@
     "isPremium": true,
     "isCasco": true,
     "price": 4.25,
-    "priceCurrency": "USD",
-    "mpFinalPriceLabel": "$5.000 ARS",
-    "mpBadgeLabel": "Precio con Mercado Pago"
+    "priceCurrency": "USD"
   },
   {
     "name": "Casco F1 — Fernando Alonso (Aston Martin)",
@@ -892,7 +886,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este pack desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft de ambas liveries.",
@@ -901,8 +894,7 @@
         "imgs/X7.png"
       ]
     },
-    "singleCover": true,
-    "mpFinalPriceLabel": "$9.900 ARS"
+    "singleCover": true
   },
   {
     "name": "Figura de Piloto F1 2026 — Lando Norris (McLaren)",
@@ -1003,8 +995,6 @@
     "isCasco": true,
     "price": 6.99,
     "priceCurrency": "USD",
-    "mpFinalPriceLabel": "$6.000 ARS",
-    "mpBadgeLabel": "Precio con Mercado Pago",
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este pack desarrollado en Pepakura antes de imprimirlo y armarlo. Las imágenes muestran cómo quedan distribuidas las piezas del papercraft de los dos cascos.",
@@ -1088,7 +1078,6 @@
     "isPremium": true,
     "price": 9.9,
     "priceCurrency": "USD",
-    "mpDiscount": 15,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1329,7 +1318,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este pack desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft de ambas liveries.",
@@ -1338,8 +1326,7 @@
         "imgs/HA7.png"
       ]
     },
-    "singleCover": true,
-    "mpFinalPriceLabel": "$9.900 ARS"
+    "singleCover": true
   },
   {
     "name": "Visa Cash App F1 2026 — GP España",
@@ -1368,10 +1355,8 @@
     "file": "https://ko-fi.com/s/74557fc3f9",
     "cardClass": "premium",
     "isPremium": true,
-    "mpPopupKey": "espana",
     "price": 15,
     "priceCurrency": "USD",
-    "mpDiscount": 57,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1379,8 +1364,7 @@
         "imgs/pepakura-vcarb-espana-01.png",
         "imgs/pepakura-vcarb-espana-02.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "McLaren F1 2026 — Lando Norris · Silverstone GP Livery",
@@ -1414,7 +1398,6 @@
     "isPremium": true,
     "price": 14,
     "priceCurrency": "USD",
-    "mpDiscount": 54,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1422,8 +1405,7 @@
         "imgs/pepakura-mclaren-silverstone-01.png",
         "imgs/pepakura-mclaren-silverstone-02.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "McLaren F1 2026 — Lando Norris · Pretemporada",
@@ -1456,7 +1438,6 @@
     "isPremium": true,
     "price": 14,
     "priceCurrency": "USD",
-    "mpDiscount": 54,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1464,8 +1445,7 @@
         "imgs/pepakura-mclaren-01.png",
         "imgs/pepakura-mclaren-02.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Ferrari F1 2026 — GP Monza · Livery Especial",
@@ -1496,7 +1476,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1504,8 +1483,7 @@
         "imgs/PMZ1.png",
         "imgs/PMZ2.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "McLaren F1 2025 — Lando Norris",
@@ -1580,8 +1558,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
-    "mpFinalPriceLabel": "$9.900 ARS",
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este pack desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1624,7 +1600,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1632,8 +1607,7 @@
         "imgs/X7.png",
         "imgs/X8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Cadillac F1 2026",
@@ -1740,10 +1714,8 @@
     "file": "https://ko-fi.com/s/24cd442293",
     "cardClass": "premium",
     "isPremium": true,
-    "mpPopupKey": "astonmartin",
     "price": 15,
     "priceCurrency": "USD",
-    "mpDiscount": 57,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1751,8 +1723,7 @@
         "imgs/pepakura-aston-01.png",
         "imgs/pepakura-aston-02.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Visa Cash App F1 2026 — Liam Lawson · GP Japón \"Sakura\"",
@@ -1786,7 +1757,6 @@
     "isPremium": true,
     "price": 9.5,
     "priceCurrency": "USD",
-    "mpDiscount": 33,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1794,8 +1764,7 @@
         "imgs/PKFR1.png",
         "imgs/PKFR2.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Casco F1 2026 — Réplica a escala",
@@ -1822,9 +1791,7 @@
     "isPremium": true,
     "isCasco": true,
     "price": 5.53,
-    "priceCurrency": "USD",
-    "mpFinalPriceLabel": "$7.999 ARS",
-    "mpBadgeLabel": "Precio con Mercado Pago"
+    "priceCurrency": "USD"
   },
   {
     "name": "Williams FW48 F1 2026 — GP Madrid · Livery Especial \"1981\"",
@@ -1858,7 +1825,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1866,8 +1832,7 @@
         "imgs/WW7.png",
         "imgs/WW8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Williams F1 2026",
@@ -1898,7 +1863,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1906,8 +1870,7 @@
         "imgs/W7.png",
         "imgs/W8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "McLaren MCL40 F1 2026 — GP Italia y Madrid · Livery Especial OKX + Number Boards",
@@ -1942,7 +1905,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -1950,8 +1912,7 @@
         "imgs/Z7.png",
         "imgs/Z8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Visa Cash App F1 2026",
@@ -2022,11 +1983,8 @@
     "file": "https://ko-fi.com/s/c9843c80f5",
     "cardClass": "premium",
     "isPremium": true,
-    "mpPopupKey": "austria",
     "price": 15,
-    "priceCurrency": "USD",
-    "mpDiscount": 33,
-    "mpFinalPriceLabel": "$15.000 ARS"
+    "priceCurrency": "USD"
   },
   {
     "name": "TGR Haas F1 2026 — GP Japón · Livery Especial \"Godzilla\"",
@@ -2058,7 +2016,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -2066,8 +2023,7 @@
         "imgs/HS7.png",
         "imgs/HS8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "McLaren F1 2025 — Lando Norris · GP Gran Bretaña",
@@ -2101,8 +2057,6 @@
     "isPremium": true,
     "price": 9.5,
     "priceCurrency": "USD",
-    "mpDiscount": 32,
-    "mpFinalPriceLabel": "$10.000 ARS",
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -2141,7 +2095,6 @@
     "isPremium": true,
     "price": 9.9,
     "priceCurrency": "USD",
-    "mpDiscount": 15,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -2180,7 +2133,6 @@
     "isPremium": true,
     "price": 9.99,
     "priceCurrency": "USD",
-    "mpDiscount": 36,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
@@ -2188,8 +2140,7 @@
         "imgs/HA7.png",
         "imgs/HA8.png"
       ]
-    },
-    "mpFinalPriceLabel": "$9.900 ARS"
+    }
   },
   {
     "name": "Alpine A526 — Franco Colapinto · Miami GP Livery",
@@ -2301,10 +2252,8 @@
     "file": "https://ko-fi.com/s/8ee4975d1a",
     "cardClass": "premium",
     "isPremium": true,
-    "mpPopupKey": "190e",
     "price": 15,
     "priceCurrency": "USD",
-    "mpDiscount": 15,
     "pepakura": {
       "title": "Vista previa en Pepakura",
       "desc": "Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Las dos imágenes muestran cómo quedan distribuidas las piezas del papercraft.",
