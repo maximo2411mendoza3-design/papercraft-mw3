@@ -115,6 +115,18 @@ function Get-AssetUrl {
   return "$baseUrl/" + ($escaped -join '/')
 }
 
+function Get-OptimizedAssetPath {
+  param([string]$Path, [switch]$Thumbnail)
+  if ([System.IO.Path]::GetExtension($Path) -ine '.png') { return $Path }
+  $webpPath = [System.IO.Path]::ChangeExtension($Path, '.webp')
+  if ($Thumbnail) {
+    $thumbnailPath = [System.IO.Path]::ChangeExtension($Path, '-thumb.webp')
+    if (Test-Path -LiteralPath (Join-Path $root $thumbnailPath)) { return $thumbnailPath }
+  }
+  if (Test-Path -LiteralPath (Join-Path $root $webpPath)) { return $webpPath }
+  return $Path
+}
+
 function Get-CategoryId {
   param([object]$Model)
   $tags = @($Model.tags | ForEach-Object { [string]$_ })
@@ -321,7 +333,7 @@ function Build-ModelPage {
     }
     $imageNumber++
     $dimensions = Get-ImageDimensions $localPath
-    $url = Get-AssetUrl ([string]$imagePath)
+    $url = Get-AssetUrl (Get-OptimizedAssetPath ([string]$imagePath))
     $alt = "$name — vista $imageNumber del modelo de papercraft"
     $loading = if ($imageNumber -eq 1) { 'eager' } else { 'lazy' }
     $priority = if ($imageNumber -eq 1) { ' fetchpriority="high"' } else { '' }
@@ -349,7 +361,7 @@ function Build-ModelPage {
       }
       $pepakuraImageNumber++
       $dimensions = Get-ImageDimensions $localPath
-      $url = Get-AssetUrl ([string]$imagePath)
+      $url = Get-AssetUrl (Get-OptimizedAssetPath ([string]$imagePath))
       $alt = "$name — vista Pepakura $pepakuraImageNumber"
       $size = if ($dimensions.Width -gt 0 -and $dimensions.Height -gt 0) { " width=`"$($dimensions.Width)`" height=`"$($dimensions.Height)`"" } else { '' }
       $pepakuraImagesMarkup.Add("<figure><img src=`"$url`" alt=`"$(ConvertTo-Html $alt)`" loading=`"lazy`" decoding=`"async`"$size><figcaption>$(ConvertTo-Html $alt)</figcaption></figure>")
@@ -410,7 +422,7 @@ function Build-ModelPage {
   $relatedMarkup = New-Object System.Collections.Generic.List[string]
   foreach ($relatedEntry in $related) {
     $relatedModel = $relatedEntry.Model
-    $relatedImage = Get-AssetUrl $relatedEntry.PrimaryImage
+    $relatedImage = Get-AssetUrl (Get-OptimizedAssetPath $relatedEntry.PrimaryImage -Thumbnail)
     $relatedImagePath = Join-Path $root $relatedEntry.PrimaryImage
     $relatedSize = Get-ImageDimensions $relatedImagePath
     $relatedDimensions = if ($relatedSize.Width -gt 0 -and $relatedSize.Height -gt 0) { " width=`"$($relatedSize.Width)`" height=`"$($relatedSize.Height)`"" } else { '' }
@@ -507,7 +519,7 @@ function Build-CategoryPage {
     $imagePath = Join-Path $root $entry.PrimaryImage
     $dimensions = Get-ImageDimensions $imagePath
     $size = if ($dimensions.Width -gt 0 -and $dimensions.Height -gt 0) { " width=`"$($dimensions.Width)`" height=`"$($dimensions.Height)`"" } else { '' }
-    $imageUrl = Get-AssetUrl $entry.PrimaryImage
+    $imageUrl = Get-AssetUrl (Get-OptimizedAssetPath $entry.PrimaryImage -Thumbnail)
     $imageAlt = "$($model.name) — imagen del modelo de papercraft"
     $itemsMarkup.Add("<a class=`"category-card`" href=`"$($entry.Canonical)`"><img src=`"$imageUrl`" alt=`"$(ConvertTo-Html $imageAlt)`" loading=`"lazy`" decoding=`"async`"$size><strong>$(ConvertTo-Html $model.name)</strong></a>")
     $itemList.Add([ordered]@{ '@type' = 'ListItem'; position = $position; url = $entry.Canonical; name = [string]$model.name })
