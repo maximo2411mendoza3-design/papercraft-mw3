@@ -5,8 +5,13 @@ on:
     paths:
       - index.html
       - models.json
+      - models.en.json
+      - i18n.js
       - analytics.js
+      - herramientas/index.html
+      - herramientas/editor.js
       - scripts/generate-seo.ps1
+      - scripts/convert-images-to-webp.py
       - .github/workflows/generate-seo.yml
       - CNAME
       - robots.txt
@@ -32,6 +37,16 @@ jobs:
           fetch-depth: 0
 
       - uses: actions/configure-pages@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install image conversion dependency
+        run: python -m pip install Pillow
+
+      - name: Create optimized WebP images
+        run: python scripts/convert-images-to-webp.py
 
       - name: Generate static site and SEO files
         shell: pwsh
