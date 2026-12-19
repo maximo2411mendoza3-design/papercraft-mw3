@@ -1445,7 +1445,7 @@
       overflow: hidden;
       cursor: zoom-in;
     }
-    .modal-img-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.webp') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
+    .modal-img-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .modal-img-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .modal-img-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .modal-img-cell.full-single { grid-column: 1 / -1; width: 100%; justify-self: center; }
@@ -1845,7 +1845,7 @@
     .m2-track { display: flex; gap: 5px; height: 100%; will-change: transform; }
     .m2-slide { flex: 0 0 100%; min-width: 0; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .m2-cell { position: relative; height: 100%; border-radius: 13px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
-    .m2-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.webp') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
+    .m2-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .m2-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .m2-cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
     .m2-cell img.in { opacity: 1; transform: scale(1); }
@@ -2177,7 +2177,7 @@
   <div class="home-hero-inner">
     <div class="home-hero-copy">
       <h2 class="visually-hidden" id="home-hero-title">MW3 Motorsport Papercraft</h2>
-      <img class="home-hero-logo" src="imgs/log23-hero-outline.webp" alt="Logo de MW3">
+      <img class="home-hero-logo" src="imgs/log23-hero-outline.png" alt="Logo de MW3">
       <p class="home-hero-description">Modelos de automovilismo en papercraft, listos para imprimir, armar y coleccionar.</p>
       <div class="home-hero-actions">
         <a class="home-hero-button home-hero-button-primary" href="#section-inicio" onclick="showSection('inicio', null, false)">
@@ -2207,7 +2207,7 @@
         <article class="home-hero-card" id="home-hero-card" role="group" aria-roledescription="diapositiva" aria-label="Modelo premium destacado">
           <figure class="home-hero-frame">
             <picture>
-              <source id="home-hero-source" type="image/webp" srcset="imgs/GMH1.webp">
+              <source id="home-hero-source" type="image/png" srcset="imgs/GMH1.png">
               <img id="home-hero-image" src="imgs/GMH1.png" alt="Modelo papercraft Formula Academy de Alisha Palmowski" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async">
             </picture>
             <figcaption class="home-hero-caption">
@@ -2958,25 +2958,12 @@ function getPublicationSubtitle(m) {
     .join(' · ') || (m.isMini ? 'Modelo mini papercraft' : 'Modelo papercraft');
 }
 
-let webpSupport;
-
-function supportsWebP() {
-  if (webpSupport !== undefined) return webpSupport;
-  const canvas = document.createElement('canvas');
-  webpSupport = canvas.toDataURL('image/webp').startsWith('data:image/webp');
-  return webpSupport;
-}
-
 function optimizedImageSrc(src) {
-  if (typeof src !== 'string' || !supportsWebP() || /^https?:\/\//i.test(src) || !/\.png$/i.test(src)) return src;
-  return src.replace(/\.png$/i, '.webp');
+  return src;
 }
 
 function cardImageSrc(src) {
-  const optimizedSrc = optimizedImageSrc(src);
-  const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
-  if (optimizedSrc === src || !dimensions || Math.max(dimensions.width, dimensions.height) <= 720) return optimizedSrc;
-  return optimizedSrc.replace(/\.webp$/i, '-thumb.webp');
+  return src;
 }
 
 function imageDimensionAttributes(src) {
@@ -3219,9 +3206,9 @@ function buildCategoryRibbon() {
   </nav>`;
 }
 
-// Agregá archivos consecutivos en imgs/ (DIOR1.webp y DIORB1.webp, etc.; también acepta png/jpg/jpeg).
+// Agregá archivos consecutivos en imgs/ (DIOR1.png y DIORB1.png, etc.; también acepta jpg/jpeg).
 // Cada carrusel muestra como máximo las dos imágenes numeradas más altas; recargá después de subir imágenes nuevas.
-const DIOR_IMAGE_EXTENSIONS = ['webp', 'png', 'jpg', 'jpeg'];
+const DIOR_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg'];
 function createNumberedCarousel(id, filePrefix, label) {
   return {
     id,
@@ -3740,7 +3727,7 @@ function openM2PhotoZoomSet(i, images, title) {
   z.innerHTML = `<div class="m2-zoom-stage">
       <div class="m2-zoom-image-wrap">
         <img id="m2-zoom-image" alt="" onclick="event.stopPropagation()">
-        <img class="m2-zoom-watermark" src="/imgs/log23.webp" alt="" aria-hidden="true">
+        <img class="m2-zoom-watermark" src="/imgs/log23.png" alt="" aria-hidden="true">
       </div>
       ${m2ZoomImages.length > 1 ? `<button type="button" class="m2-zoom-control m2-zoom-prev" onclick="event.stopPropagation(); m2ZoomMove(-1)" aria-label="Imagen anterior">${m2Svg.prev}</button>
       <button type="button" class="m2-zoom-control m2-zoom-next" onclick="event.stopPropagation(); m2ZoomMove(1)" aria-label="Imagen siguiente">${m2Svg.next}</button>
