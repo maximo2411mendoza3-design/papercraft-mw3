@@ -14,6 +14,82 @@
     }
   },
   {
+    "name": "Porsche Formula E GEN4 — Test Livery · 2026/27 · 1:18",
+    "slug": "porsche-formula-e-gen4-test-livery-2026-27",
+    "desc": "Modelo de papercraft del Porsche Formula E GEN4 con su Test Livery, correspondiente a la temporada 2026/27 y a la nueva generación GEN4. Diseñado a escala 1:18, incluye seis vistas del modelo y dos vistas previas en Pepakura. Recomendado imprimir en cartulina de 200 g para mejores resultados.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
+    "seoTitle": "Porsche Formula E GEN4 Test Livery 2026/27 | Papercraft 1:18 | MW3",
+    "seoDescription": "Modelo de papercraft 1:18 del Porsche Formula E GEN4 con Test Livery para la temporada 2026/27, nueva generación de Formula E.",
+    "scale": "1:18",
+    "tags": [
+      "Formula E",
+      "Porsche",
+      "GEN4",
+      "Test Livery",
+      "2026/27",
+      "1:18"
+    ],
+    "meta": {
+      "Auto": "Porsche Formula E GEN4",
+      "Equipo": "Porsche",
+      "Generación": "GEN4",
+      "Livery": "Test Livery",
+      "Temporada": "2026/27",
+      "Escala": "1:18",
+      "Formato": "PDF"
+    },
+    "imgs": [
+      "imgs/GENCT1.png",
+      "imgs/GENCT2.png",
+      "imgs/GENCT3.png",
+      "imgs/GENCT4.png",
+      "imgs/GENCT5.png",
+      "imgs/GENCT6.png"
+    ],
+    "file": "https://ko-fi.com/s/be0895b114",
+    "cardClass": "premium",
+    "isPremium": true,
+    "price": 7.9,
+    "priceCurrency": "USD",
+    "exactPriceOnBuyButton": true,
+    "hidePremiumLabel": true,
+    "includePepakuraInSeo": true,
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas previas del modelo Porsche Formula E GEN4 desarrollado en Pepakura antes de imprimirlo y armarlo.",
+      "imgs": [
+        "imgs/GENCT7.png",
+        "imgs/GENCT8.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "Formula E · Porsche · GEN4 Test Livery",
+      "year": "2026/27",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Modelo papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "flag",
+            "label": "Categoría",
+            "value": "Formula E"
+          },
+          {
+            "icon": "team",
+            "label": "Equipo",
+            "value": "Porsche"
+          },
+          {
+            "icon": "year",
+            "label": "Generación",
+            "value": "GEN4"
+          }
+        ],
+        "desc": "Porsche Formula E GEN4 con Test Livery para la temporada 2026/27."
+      }
+    }
+  },
+  {
     "name": "Formula Academy · Rodin Motorsport — Alisha Palmowski #2 · 2025 · 1:18",
     "slug": "formula-academy-alisha-palmowski-2025",
     "desc": "Modelo de papercraft del monoplaza #2 de Alisha Palmowski con el equipo Rodin Motorsport para la temporada 2025 de Formula Academy (F1 Academy). Diseñado a escala 1:18, con detalles de carrocería, alerones y ruedas para recrear el monoplaza. Imprime en cartulina de 200 g para mejores resultados. Incluye seis vistas del modelo y dos vistas previas en Pepakura.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
@@ -2515,5 +2591,4 @@
     "file": "#",
     "cardClass": "",
     "isMini": true
-  }
-]
+  }]

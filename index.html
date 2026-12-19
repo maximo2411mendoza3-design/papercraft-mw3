@@ -87,7 +87,7 @@
   </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { color-scheme: light; }
+    html { overflow-x: clip; color-scheme: light; }
     :root {
       --bg:         #FFFFFF;
       --surface:    #FFFFFF;
@@ -108,7 +108,7 @@
       --publication-stack-shadow: 3px 4px 0 var(--surface2), -3px 6px 0 rgba(140,136,137,0.24);
       --publication-stack-shadow-hover: 4px 5px 0 var(--surface2), -4px 8px 0 rgba(140,136,137,0.32);
     }
-    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+    body { overflow-x: clip; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
 
     .header-wrap {
       position: relative; overflow: hidden; border-bottom: 1px solid var(--border);
@@ -348,6 +348,84 @@
 
     .container { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem 5rem; }
     .search-row { display: flex; width: 100%; min-width: 0; gap: 10px; margin-bottom: 1.1rem; }
+    .dior-carousel {
+      position: relative; z-index: 1; width: 100vw; height: 344px; perspective: 1200px;
+      margin: 24px calc(50% - 50vw) 8px; overflow: hidden; background: #101010;
+    }
+    .dior-carousel-image {
+      position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0; backface-visibility: hidden; transform-origin: 50% 0%;
+    }
+    .dior-carousel-image.is-visible { z-index: 1; opacity: 1; }
+    .dior-carousel-image.is-falling {
+      z-index: 2; opacity: 1; animation: dior-image-fall 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+    }
+    @keyframes dior-image-fall {
+      0% { transform: translateY(-105%) rotateX(-38deg) rotateZ(-1deg); }
+      72% { transform: translateY(2%) rotateX(2deg) rotateZ(0); }
+      86% { transform: translateY(-1%) rotateX(-1deg); }
+      100% { transform: translateY(0) rotateX(0) rotateZ(0); }
+    }
+    @keyframes category-ribbon-shift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .category-ribbon {
+      position: relative; z-index: 1; min-width: 0; width: 100vw;
+      margin: 0 calc(50% - 50vw) 12px; padding: 12px 20px; overflow-x: auto;
+      background: #101010; scrollbar-width: none;
+    }
+    .category-ribbon::-webkit-scrollbar { display: none; }
+    .category-ribbon-track {
+      display: flex; width: max-content; min-width: min(100%, 1000px); max-width: 1000px;
+      gap: 10px; margin: 0 auto;
+    }
+    .category-ribbon-card {
+      position: relative; isolation: isolate; display: block; flex: 1 0 126px;
+      min-width: 126px; height: 104px; overflow: hidden; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px; background: #101010; color: #FFFFFF; text-decoration: none;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .category-ribbon-card img {
+      position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%;
+      object-fit: cover; transition: transform 0.25s ease;
+    }
+    .category-ribbon-card::before {
+      content: ''; position: absolute; z-index: 1; inset: 0;
+      background: linear-gradient(125deg, var(--category-color-start), transparent 65%, var(--category-color-end));
+      background-size: 220% 220%; opacity: 0.42; animation: category-ribbon-shift 7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .category-ribbon-card::after {
+      content: ''; position: absolute; z-index: 2; inset: 28% 0 0;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.88)); pointer-events: none;
+    }
+    .category-ribbon-card:nth-child(1) { --category-color-start: #d62839; --category-color-end: #ff8c42; }
+    .category-ribbon-card:nth-child(2)::before { --category-color-start: #008f8c; --category-color-end: #00b4d8; animation-delay: -1s; }
+    .category-ribbon-card:nth-child(3)::before { --category-color-start: #a61e4d; --category-color-end: #e64980; animation-delay: -2s; }
+    .category-ribbon-card:nth-child(4)::before { --category-color-start: #6741d9; --category-color-end: #be4bdb; animation-delay: -3s; }
+    .category-ribbon-card:nth-child(5)::before { --category-color-start: #1864ab; --category-color-end: #4dabf7; animation-delay: -4s; }
+    .category-ribbon-card:nth-child(6)::before { --category-color-start: #495057; --category-color-end: #868e96; animation-delay: -5s; }
+    .category-ribbon-card:nth-child(7)::before { --category-color-start: #d08c00; --category-color-end: #f59f00; animation-delay: -6s; }
+    .category-ribbon-card:hover { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(0,0,0,0.32); }
+    .category-ribbon-card:hover img { transform: scale(1.06); }
+    .category-ribbon-card span {
+      position: absolute; z-index: 3; right: 9px; bottom: 8px; left: 9px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .category-ribbon-card strong { font-size: 0.8rem; line-height: 1.1; }
+    .category-ribbon-card small { color: rgba(255,255,255,0.82); font-size: 0.65rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .dior-carousel-image.is-falling { animation: none; }
+      .category-ribbon-card, .category-ribbon-card::before { animation: none; transition: none; }
+    }
+    @media (max-width: 600px) {
+      .dior-carousel { height: 238px; margin-top: 18px; }
+      .category-ribbon { padding: 10px 14px; }
+      .category-ribbon-track { min-width: 0; margin: 0; }
+      .category-ribbon-card { flex-basis: 126px; height: 100px; }
+    }
     .search-box {
       display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0;
       background: var(--surface); border: 1px solid var(--border2); border-radius: 99px;
@@ -1367,7 +1445,7 @@
       overflow: hidden;
       cursor: zoom-in;
     }
-    .modal-img-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
+    .modal-img-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.webp') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .modal-img-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .modal-img-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .modal-img-cell.full-single { grid-column: 1 / -1; width: 100%; justify-self: center; }
@@ -1559,11 +1637,10 @@
     .left-sidebar {
       position: fixed;
       left: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      bottom: 20px;
       z-index: 60;
       display: flex;
-      flex-direction: column;
+      flex-direction: column-reverse;
       gap: 14px;
       pointer-events: none;
     }
@@ -1739,7 +1816,7 @@
     .card.v2 .v2-stat svg { width: 14px; height: 14px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 1px; }
     .card.v2 .v2-stat b { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.1; }
     .card.v2 .v2-stat span { font-size: 0.66rem; color: var(--muted); }
-    .card.v2 .v2-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .card.v2 .v2-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
     .card.v2 .v2-kind { font-size: 0.7rem; color: var(--muted); }
     .card.v2 .v2-btn { background: var(--purchase-emerald); color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 0.8rem 1.35rem; border-radius: 9px; white-space: nowrap; }
     .card.v2 .v2-btn.v2-btn-purchase { margin-left: auto; }
@@ -1768,7 +1845,7 @@
     .m2-track { display: flex; gap: 5px; height: 100%; will-change: transform; }
     .m2-slide { flex: 0 0 100%; min-width: 0; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .m2-cell { position: relative; height: 100%; border-radius: 13px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
-    .m2-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.png') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
+    .m2-cell::after { content: ''; position: absolute; right: 10px; bottom: 9px; width: 58px; height: 22px; background: url('/imgs/log23.webp') center / contain no-repeat; opacity: .8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); pointer-events: none; z-index: 2; }
     .m2-cell.single { grid-column: 1 / -1; width: 50%; justify-self: center; }
     .m2-cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
     .m2-cell img.in { opacity: 1; transform: scale(1); }
@@ -2100,7 +2177,7 @@
   <div class="home-hero-inner">
     <div class="home-hero-copy">
       <h2 class="visually-hidden" id="home-hero-title">MW3 Motorsport Papercraft</h2>
-      <img class="home-hero-logo" src="imgs/log23-hero-outline.png" alt="Logo de MW3">
+      <img class="home-hero-logo" src="imgs/log23-hero-outline.webp" alt="Logo de MW3">
       <p class="home-hero-description">Modelos de automovilismo en papercraft, listos para imprimir, armar y coleccionar.</p>
       <div class="home-hero-actions">
         <a class="home-hero-button home-hero-button-primary" href="#section-inicio" onclick="showSection('inicio', null, false)">
@@ -2129,7 +2206,10 @@
       <div class="home-hero-carousel" role="region" aria-roledescription="carrusel" aria-label="Modelos premium destacados">
         <article class="home-hero-card" id="home-hero-card" role="group" aria-roledescription="diapositiva" aria-label="Modelo premium destacado">
           <figure class="home-hero-frame">
-            <img id="home-hero-image" src="imgs/GMH1.png" alt="Modelo papercraft Formula Academy de Alisha Palmowski" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async">
+            <picture>
+              <source id="home-hero-source" type="image/webp" srcset="imgs/GMH1.webp">
+              <img id="home-hero-image" src="imgs/GMH1.png" alt="Modelo papercraft Formula Academy de Alisha Palmowski" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
             <figcaption class="home-hero-caption">
               <span id="home-hero-category">Modelo premium</span>
               <strong id="home-hero-name">Formula Academy · Rodin Motorsport</strong>
@@ -2165,6 +2245,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
   </a>
 </section>
+
+<div id="dior-banner-slot"></div>
+<div id="category-ribbon-slot"></div>
 
 <!-- NAVBAR -->
 <nav class="navbar">
@@ -2581,6 +2664,8 @@ function updateHomeHeroCard(index, animate) {
 
   const applySlide = () => {
     if (token !== homeHeroRenderToken) return;
+    const source = document.getElementById('home-hero-source');
+    if (source) source.srcset = optimizedImageSrc(slide.image);
     image.src = slide.image;
     image.alt = `${slide.name} — ${slide.category.toLowerCase()} de papercraft para armar`;
     document.getElementById('home-hero-name').textContent = slide.name;
@@ -2604,7 +2689,7 @@ function updateHomeHeroCard(index, animate) {
         console.error(`No se pudo cargar la imagen del modelo destacado: ${slide.image}`);
         if (token === homeHeroRenderToken) card.classList.remove('is-changing');
       };
-      preloadedImage.src = slide.image;
+      preloadedImage.src = optimizedImageSrc(slide.image);
     }, 240);
     return;
   }
@@ -2615,7 +2700,7 @@ function updateHomeHeroCard(index, animate) {
     console.error(`No se pudo cargar la imagen del modelo destacado: ${slide.image}`);
     if (token === homeHeroRenderToken) card.classList.remove('is-changing');
   };
-  preloadedImage.src = slide.image;
+  preloadedImage.src = optimizedImageSrc(slide.image);
 }
 
 function openHomeHeroModel() {
@@ -2873,6 +2958,27 @@ function getPublicationSubtitle(m) {
     .join(' · ') || (m.isMini ? 'Modelo mini papercraft' : 'Modelo papercraft');
 }
 
+let webpSupport;
+
+function supportsWebP() {
+  if (webpSupport !== undefined) return webpSupport;
+  const canvas = document.createElement('canvas');
+  webpSupport = canvas.toDataURL('image/webp').startsWith('data:image/webp');
+  return webpSupport;
+}
+
+function optimizedImageSrc(src) {
+  if (typeof src !== 'string' || !supportsWebP() || /^https?:\/\//i.test(src) || !/\.png$/i.test(src)) return src;
+  return src.replace(/\.png$/i, '.webp');
+}
+
+function cardImageSrc(src) {
+  const optimizedSrc = optimizedImageSrc(src);
+  const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
+  if (optimizedSrc === src || !dimensions || Math.max(dimensions.width, dimensions.height) <= 720) return optimizedSrc;
+  return optimizedSrc.replace(/\.webp$/i, '-thumb.webp');
+}
+
 function imageDimensionAttributes(src) {
   const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
   if (!dimensions || !Number.isInteger(dimensions.width) || !Number.isInteger(dimensions.height)) return '';
@@ -2891,7 +2997,7 @@ function buildCardV2(m, idx) {
   const meta = m.meta || {};
   const previewImgs = m.imgs.slice(0, m.singleCover ? 1 : 2);
   const imgs = previewImgs.map((src, i) =>
-    `<img src="${src}" alt="${m.name} — foto ${i+1} del modelo de papercraft"${imageDimensionAttributes(src)} class="${i===0?'active':''}" loading="${idx === 1 && i === 0 ? 'eager' : 'lazy'}" ${idx === 1 && i === 0 ? 'fetchpriority="high"' : ''} decoding="async">`
+    `<img src="${cardImageSrc(src)}" alt="${m.name} — foto ${i+1} del modelo de papercraft"${imageDimensionAttributes(src)} class="${i===0?'active':''}" loading="${idx === 1 && i === 0 ? 'eager' : 'lazy'}" ${idx === 1 && i === 0 ? 'fetchpriority="high"' : ''} decoding="async">`
   ).join('');
   const dots = previewImgs.length > 1 ? `<div class="gallery-dots">` +
     previewImgs.map((_,i) => `<div class="dot ${i===0?'active':''}" data-dot="${i}" role="button" tabindex="0" aria-label="Ver foto ${i+1} de ${m.name}"></div>`).join('') +
@@ -2946,7 +3052,7 @@ function buildCard(m) {
   const previewCount = m.singleCover ? 1 : 2;
   const previewImgs = m.imgs.slice(0, previewCount);
   const imgs = previewImgs.map((src, i) =>
-    `<img src="${src}" alt="${m.name} — foto ${i+1} del modelo de papercraft"${imageDimensionAttributes(src)} class="${i===0?'active':''}" loading="${idx === 1 && i === 0 ? 'eager' : 'lazy'}" ${idx === 1 && i === 0 ? 'fetchpriority="high"' : ''} decoding="async">`
+    `<img src="${cardImageSrc(src)}" alt="${m.name} — foto ${i+1} del modelo de papercraft"${imageDimensionAttributes(src)} class="${i===0?'active':''}" loading="${idx === 1 && i === 0 ? 'eager' : 'lazy'}" ${idx === 1 && i === 0 ? 'fetchpriority="high"' : ''} decoding="async">`
   ).join('');
   const dots = previewImgs.length > 1 ? `<div class="gallery-dots">` +
     previewImgs.map((_,i) => `<div class="dot ${i===0?'active':''}" data-dot="${i}" role="button" tabindex="0" aria-label="Ver foto ${i+1} de ${m.name}"></div>`).join('') +
@@ -3067,7 +3173,7 @@ function renderInspirationGallery() {
         openLightbox(src, title, imageDescription);
       });
       grid.appendChild(card);
-      img.src = src;
+      img.src = cardImageSrc(src);
     });
   });
   grid.setAttribute('aria-busy', 'false');
@@ -3093,12 +3199,189 @@ function buildMw3NewsSection(list) {
   </section>`;
 }
 
+function buildCategoryRibbon() {
+  const categories = CATEGORY_SECTIONS.filter(category =>
+    category.id !== 'otros' && models.some(model =>
+      getCategory(model) === category.id && Array.isArray(model.imgs) && model.imgs.length
+    )
+  );
+  const cards = categories.map(category => {
+    const categoryModels = models.filter(model => getCategory(model) === category.id);
+    const previewModel = categoryModels.find(model => Array.isArray(model.imgs) && model.imgs.length);
+    const previewSrc = previewModel.imgs[0];
+    return `<a class="category-ribbon-card" href="#category-${category.id}" onclick="scrollToCategory('${category.id}'); return false;">
+      <img src="${cardImageSrc(previewSrc)}" alt="Vista previa de ${previewModel.name}"${imageDimensionAttributes(previewSrc)} loading="lazy" decoding="async">
+      <span><strong>${category.title}</strong><small>${categoryModels.length} ${categoryModels.length === 1 ? 'modelo' : 'modelos'}</small></span>
+    </a>`;
+  }).join('');
+  return `<nav class="category-ribbon" aria-label="Explorar categorías">
+    <div class="category-ribbon-track">${cards}</div>
+  </nav>`;
+}
+
+// Agregá archivos consecutivos en imgs/ (DIOR1.webp y DIORB1.webp, etc.; también acepta png/jpg/jpeg).
+// Cada carrusel muestra como máximo las dos imágenes numeradas más altas; recargá después de subir imágenes nuevas.
+const DIOR_IMAGE_EXTENSIONS = ['webp', 'png', 'jpg', 'jpeg'];
+function createNumberedCarousel(id, filePrefix, label) {
+  return {
+    id,
+    filePrefix,
+    label,
+    images: null,
+    scanPromise: null,
+    timer: null,
+    index: 0,
+    activeLayer: 0,
+    transitioning: false
+  };
+}
+
+const diorCarousel = createNumberedCarousel('dior', 'DIOR', 'Carrusel de imágenes DIOR');
+const diorbCarousel = createNumberedCarousel('diorb', 'DIORB', 'Carrusel de imágenes DIORB');
+
+function numberedCarouselImageId(carousel, layer) {
+  return `${carousel.id}-carousel-image-${layer}`;
+}
+
+function buildNumberedCarouselMarkup(carousel) {
+  return `<div class="dior-carousel" id="${carousel.id}-carousel" role="region" aria-label="${carousel.label}">
+    <img class="dior-carousel-image" id="${numberedCarouselImageId(carousel, 0)}" alt="">
+    <img class="dior-carousel-image" id="${numberedCarouselImageId(carousel, 1)}" alt="">
+  </div>`;
+}
+
+async function findNumberedCarouselImage(prefix, number) {
+  for (const extension of DIOR_IMAGE_EXTENSIONS) {
+    const src = `imgs/${prefix}${number}.${extension}`;
+    const response = await fetch(src, { method: 'HEAD' });
+    if (response.ok) return { number, src };
+    if (response.status !== 404) {
+      throw new Error(`No se pudo comprobar ${src}: ${response.status}`);
+    }
+  }
+  return null;
+}
+
+async function discoverNumberedCarouselImages(prefix) {
+  const images = [];
+  for (let number = 1; ; number++) {
+    const image = await findNumberedCarouselImage(prefix, number);
+    if (!image) break;
+    images.push(image);
+  }
+  return images.slice(-2);
+}
+
+function showNumberedCarouselImage(carousel) {
+  const container = document.getElementById(`${carousel.id}-carousel`);
+  const image = document.getElementById(numberedCarouselImageId(carousel, carousel.activeLayer));
+  const slide = carousel.images && carousel.images[carousel.index];
+  if (!container) return;
+  if (!image || !slide) return;
+
+  const src = new URL(slide.src, document.baseURI).href;
+  image.alt = `Imagen ${carousel.filePrefix}${slide.number}`;
+  container.querySelectorAll('.dior-carousel-image').forEach(layer => {
+    layer.classList.remove('is-visible', 'is-falling');
+  });
+  if (image.src === src && image.complete && image.naturalWidth) {
+    image.classList.add('is-visible');
+    return;
+  }
+  image.classList.remove('is-visible');
+  image.onload = () => image.classList.add('is-visible');
+  image.onerror = () => console.error(`No se pudo cargar la imagen ${slide.src}`);
+  image.src = slide.src;
+}
+
+function advanceNumberedCarousel(carousel) {
+  if (carousel.transitioning || !carousel.images || carousel.images.length < 2) return;
+
+  const nextIndex = (carousel.index + 1) % carousel.images.length;
+  const nextSlide = carousel.images[nextIndex];
+  const incomingLayerIndex = 1 - carousel.activeLayer;
+  const incoming = document.getElementById(numberedCarouselImageId(carousel, incomingLayerIndex));
+  const outgoing = document.getElementById(numberedCarouselImageId(carousel, carousel.activeLayer));
+  if (!incoming || !outgoing) return;
+
+  const src = new URL(nextSlide.src, document.baseURI).href;
+  incoming.classList.remove('is-visible', 'is-falling');
+  incoming.alt = `Imagen ${carousel.filePrefix}${nextSlide.number}`;
+  carousel.transitioning = true;
+
+  const finishTransition = () => {
+    incoming.removeEventListener('animationend', finishTransition);
+    incoming.classList.remove('is-falling');
+    incoming.classList.add('is-visible');
+    outgoing.classList.remove('is-visible');
+    carousel.index = nextIndex;
+    carousel.activeLayer = incomingLayerIndex;
+    carousel.transitioning = false;
+  };
+  const startTransition = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishTransition();
+      return;
+    }
+    incoming.addEventListener('animationend', finishTransition, { once: true });
+    incoming.classList.add('is-falling');
+  };
+
+  incoming.onerror = () => {
+    carousel.transitioning = false;
+    console.error(`No se pudo cargar la imagen ${nextSlide.src}`);
+  };
+  if (incoming.src === src && incoming.complete && incoming.naturalWidth) {
+    startTransition();
+  } else {
+    incoming.onload = startTransition;
+    incoming.src = nextSlide.src;
+  }
+}
+
+function initNumberedCarousel(carousel) {
+  if (!document.getElementById(numberedCarouselImageId(carousel, 0))) return;
+  if (carousel.images === null) {
+    if (!carousel.scanPromise) {
+      carousel.scanPromise = discoverNumberedCarouselImages(carousel.filePrefix)
+        .then(images => {
+          carousel.images = images;
+          initNumberedCarousel(carousel);
+        })
+        .catch(error => {
+          console.error(`No se pudieron detectar las imágenes ${carousel.filePrefix}.`, error);
+          carousel.images = [];
+        });
+    }
+    return;
+  }
+
+  if (!carousel.images.length) return;
+  carousel.activeLayer = 0;
+  carousel.transitioning = false;
+  showNumberedCarouselImage(carousel);
+  if (carousel.images.length > 1 && !carousel.timer) {
+    carousel.timer = setInterval(() => advanceNumberedCarousel(carousel), 6000);
+  }
+}
+
 function render(list) {
   const g = document.getElementById('grid');
+  const diorBannerSlot = document.getElementById('dior-banner-slot');
+  if (diorBannerSlot && !diorBannerSlot.firstElementChild) {
+    diorBannerSlot.innerHTML = buildNumberedCarouselMarkup(diorCarousel);
+    initNumberedCarousel(diorCarousel);
+  }
+  const categoryRibbonSlot = document.getElementById('category-ribbon-slot');
+  if (categoryRibbonSlot && !categoryRibbonSlot.firstElementChild) {
+    categoryRibbonSlot.innerHTML = buildCategoryRibbon();
+  }
   document.getElementById('count').textContent =
     list.length + ' modelo' + (list.length!==1?'s':'') + ' disponible' + (list.length!==1?'s':'');
   if (!list.length) {
-    g.innerHTML = buildMw3AboutSection() + buildMw3NewsSection(list) + '<div class="empty">Sin resultados.</div>';
+    g.innerHTML = buildMw3AboutSection() + buildMw3NewsSection(list) +
+      buildNumberedCarouselMarkup(diorbCarousel) + '<div class="empty">Sin resultados.</div>';
+    initNumberedCarousel(diorbCarousel);
     return;
   }
 
@@ -3129,7 +3412,9 @@ function render(list) {
       </section>`;
     return categorySection;
   }).join('');
-  g.innerHTML = buildMw3AboutSection() + buildMw3NewsSection(list) + categoriesMarkup;
+  g.innerHTML = buildMw3AboutSection() + buildMw3NewsSection(list) +
+    buildNumberedCarouselMarkup(diorbCarousel) + categoriesMarkup;
+  initNumberedCarousel(diorbCarousel);
 
   document.querySelectorAll('.card-gallery').forEach(gallery => {
     if (gallery.closest('.category-preview')) return;
@@ -3270,7 +3555,7 @@ function openModalV2(m, idx) {
   const n = m2Pairs.length;
   m2Pepa = getPepakuraPreviewImages(m);
 
-  const imgTag = (src, alt) => `<img src="${src}" alt="${alt}"${imageDimensionAttributes(src)} draggable="false" onload="this.classList.add('in')" onerror="this.classList.add('in')">`;
+  const imgTag = (src, alt) => `<img src="${optimizedImageSrc(src)}" alt="${alt}"${imageDimensionAttributes(src)} draggable="false" onload="this.classList.add('in')" onerror="this.classList.add('in')">`;
   const slideHtml = (pair, p) => `<div class="m2-slide">` + pair.map((src, i) =>
     `<div class="m2-cell${pair.length === 1 ? ' single' : ''}" onclick="event.stopPropagation(); openM2PhotoZoom(${p * 2 + i})" role="button" tabindex="0" aria-label="Ampliar foto ${p * 2 + i + 1} de ${m.name}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openM2PhotoZoom(${p * 2 + i})}">${imgTag(src, `${m.name} — foto ${p * 2 + i + 1}`)}</div>`).join('') + `</div>`;
   const slides = m2Pairs.map(slideHtml).join('') + (n > 1 ? slideHtml(m2Pairs[0], 0) : '');
@@ -3298,7 +3583,7 @@ function openModalV2(m, idx) {
       ? '<span class="m2-update-soon">Descarga próximamente</span>'
       : `<a class="m2-update-dl" href="${u.file}" target="_blank" rel="noopener noreferrer">Descargar pieza actualizada</a>`;
     const image = imageDimensionAttributes(u.img)
-      ? `<img src="${u.img}" alt="Actualización de piezas — ${m.name}"${imageDimensionAttributes(u.img)} loading="lazy" decoding="async">`
+      ? `<img src="${optimizedImageSrc(u.img)}" alt="Actualización de piezas — ${m.name}"${imageDimensionAttributes(u.img)} loading="lazy" decoding="async">`
       : '';
     return `<div class="m2-update-item">
         ${image}
@@ -3455,7 +3740,7 @@ function openM2PhotoZoomSet(i, images, title) {
   z.innerHTML = `<div class="m2-zoom-stage">
       <div class="m2-zoom-image-wrap">
         <img id="m2-zoom-image" alt="" onclick="event.stopPropagation()">
-        <img class="m2-zoom-watermark" src="/imgs/log23.png" alt="" aria-hidden="true">
+        <img class="m2-zoom-watermark" src="/imgs/log23.webp" alt="" aria-hidden="true">
       </div>
       ${m2ZoomImages.length > 1 ? `<button type="button" class="m2-zoom-control m2-zoom-prev" onclick="event.stopPropagation(); m2ZoomMove(-1)" aria-label="Imagen anterior">${m2Svg.prev}</button>
       <button type="button" class="m2-zoom-control m2-zoom-next" onclick="event.stopPropagation(); m2ZoomMove(1)" aria-label="Imagen siguiente">${m2Svg.next}</button>
@@ -3482,7 +3767,7 @@ function renderM2ZoomImage() {
   const image = document.getElementById('m2-zoom-image');
   if (!image || !m2ZoomImages.length) return;
   const src = m2ZoomImages[m2ZoomIndex];
-  image.src = src;
+  image.src = optimizedImageSrc(src);
   image.alt = `${m2ZoomTitle} — imagen ${m2ZoomIndex + 1} de ${m2ZoomImages.length}`;
   const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
   if (dimensions) {
@@ -3567,7 +3852,7 @@ function openModal(idx) {
     </div>`;
     panelList.innerHTML = m.updates.map(u => `
       <div class="update-item">
-        ${imageDimensionAttributes(u.img) ? `<img src="${u.img}" alt="Comparativa pieza real vs modelada — ${m.name}"${imageDimensionAttributes(u.img)} loading="lazy" decoding="async">` : ''}
+        ${imageDimensionAttributes(u.img) ? `<img src="${optimizedImageSrc(u.img)}" alt="Comparativa pieza real vs modelada — ${m.name}"${imageDimensionAttributes(u.img)} loading="lazy" decoding="async">` : ''}
         <div class="update-item-body">
           <div class="update-item-desc">${u.desc}</div>
           <a class="update-item-dl" href="${u.file}" target="_blank" rel="noopener noreferrer">
@@ -3596,7 +3881,7 @@ function openModal(idx) {
     </div>`;
     pepaDescEl.textContent = m.pepakura.desc || 'Así se ve este modelo desarrollado en Pepakura antes de imprimirlo y armarlo. Estas vistas muestran cómo quedan distribuidas las piezas antes de imprimir y armar el modelo.';
     pepaImgsEl.innerHTML = validPepakuraImages.map((src, i) =>
-      `<img src="${src}" alt="Vista previa en Pepakura de ${m.name} — imagen ${i+1}"${imageDimensionAttributes(src)} loading="lazy" decoding="async">`
+      `<img src="${optimizedImageSrc(src)}" alt="Vista previa en Pepakura de ${m.name} — imagen ${i+1}"${imageDimensionAttributes(src)} loading="lazy" decoding="async">`
     ).join('');
     // Se abre solo al abrir la publicación, sin necesidad de tocar el botón.
     setTimeout(openPepakuraPanel, 180);
@@ -3694,7 +3979,7 @@ function renderModalPair(modelName) {
 
   const slideHtml = (pair, p) =>
     `<div class="modal-slide">` + pair.map((src, i) =>
-      `<div class="modal-img-cell${pair.length === 1 ? (modalIsCommission ? ' full-single' : ' single') : ''}" onclick="event.stopPropagation(); openModalPhotoZoom(${p * 2 + i})" role="button" tabindex="0" aria-label="Ampliar foto ${p * 2 + i + 1} de ${modelName}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModalPhotoZoom(${p * 2 + i})}"><img src="${src}" alt="${modelName} — foto ${p * 2 + i + 1}"${imageDimensionAttributes(src)} draggable="false"></div>`
+      `<div class="modal-img-cell${pair.length === 1 ? (modalIsCommission ? ' full-single' : ' single') : ''}" onclick="event.stopPropagation(); openModalPhotoZoom(${p * 2 + i})" role="button" tabindex="0" aria-label="Ampliar foto ${p * 2 + i + 1} de ${modelName}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModalPhotoZoom(${p * 2 + i})}"><img src="${optimizedImageSrc(src)}" alt="${modelName} — foto ${p * 2 + i + 1}"${imageDimensionAttributes(src)} draggable="false"></div>`
     ).join('') + `</div>`;
 
   // Con más de una página se agrega una copia de la primera al final: así el bucle
@@ -3883,7 +4168,7 @@ fetch('models.json')
 /* ── LIGHTBOX ── */
 function openLightbox(src, name, desc) {
   const image = document.getElementById('lightbox-img');
-  image.src = src;
+  image.src = optimizedImageSrc(src);
   image.alt = `${name} — imagen del modelo de papercraft`;
   const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
   if (dimensions) {
@@ -3901,7 +4186,7 @@ function openLightbox(src, name, desc) {
 /* ── PROX LIGHTBOX ── */
 function openProxLightbox(src, name, desc) {
   const image = document.getElementById('prox-lightbox-img');
-  image.src = src;
+  image.src = optimizedImageSrc(src);
   image.alt = `${name} — imagen del modelo de papercraft`;
   const dimensions = window.MW3_IMAGE_DIMENSIONS && window.MW3_IMAGE_DIMENSIONS[src];
   if (dimensions) {
@@ -3920,7 +4205,7 @@ function closeProxLightbox(e) {
 }
 /* ── ACC LIGHTBOX ── */
 function openAccLightbox(src, name, desc, pdf) {
-  document.getElementById('acc-lightbox-img').src = src;
+  document.getElementById('acc-lightbox-img').src = optimizedImageSrc(src);
   document.getElementById('acc-lightbox-name').textContent = name;
   document.getElementById('acc-lightbox-desc').textContent = desc;
   document.getElementById('acc-lightbox-dl').href = pdf;
