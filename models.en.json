@@ -648,6 +648,254 @@
       }
     }
   },
+  "Casco Charles Leclerc — 2026": {
+    "name": "Charles Leclerc Helmet — 2026",
+    "desc": "Papercraft helmet of Charles Leclerc for 2026.",
+    "tags": [
+      "Helmet",
+      "Leclerc",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Charles Leclerc"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Charles Leclerc"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Charles Leclerc for 2026."
+      }
+    }
+  },
+  "Casco Oscar Piastri — 2026": {
+    "name": "Oscar Piastri Helmet — 2026",
+    "desc": "Papercraft helmet of Oscar Piastri for 2026.",
+    "tags": [
+      "Helmet",
+      "Piastri",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Oscar Piastri"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Oscar Piastri"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Oscar Piastri for 2026."
+      }
+    }
+  },
+  "Casco Lewis Hamilton — GP de Mónaco 2026": {
+    "name": "Lewis Hamilton Helmet — 2026 Monaco GP",
+    "desc": "Papercraft helmet of Lewis Hamilton for the 2026 Monaco GP.",
+    "tags": [
+      "Helmet",
+      "Hamilton",
+      "Monaco GP",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Lewis Hamilton",
+      "Evento": "2026 Monaco GP"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "Monaco GP · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Lewis Hamilton"
+          },
+          {
+            "icon": "flag",
+            "label": "Event",
+            "value": "2026 Monaco GP"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Lewis Hamilton for the 2026 Monaco GP."
+      }
+    }
+  },
+  "Casco Lando Norris — Champion Special 2026": {
+    "name": "Lando Norris Helmet — 2026 Champion Special",
+    "desc": "Papercraft helmet of Lando Norris — 2026 Champion Special.",
+    "tags": [
+      "Helmet",
+      "Norris",
+      "Champion Special",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Lando Norris",
+      "Evento": "2026 Champion Special"
+    },
+    "cardV2": {
+      "subtitle": "Champion Special · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Lando Norris"
+          },
+          {
+            "icon": "flag",
+            "label": "Edition",
+            "value": "2026 Champion Special"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Lando Norris — 2026 Champion Special."
+      }
+    }
+  },
+  "Casco Franco Colapinto — GP de Brasil 2026": {
+    "name": "Franco Colapinto Helmet — 2026 Brazilian GP",
+    "desc": "Papercraft helmet of Franco Colapinto for the 2026 Brazilian GP.",
+    "tags": [
+      "Helmet",
+      "Colapinto",
+      "Brazilian GP",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Franco Colapinto",
+      "Evento": "2026 Brazilian GP"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "Brazilian GP · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Franco Colapinto"
+          },
+          {
+            "icon": "flag",
+            "label": "Event",
+            "value": "2026 Brazilian GP"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Franco Colapinto for the 2026 Brazilian GP."
+      }
+    }
+  },
+  "Casco Franco Colapinto — American Tour 2026": {
+    "name": "Franco Colapinto Helmet — 2026 American Tour",
+    "desc": "Papercraft helmet of Franco Colapinto for the 2026 American Tour.",
+    "tags": [
+      "Helmet",
+      "Colapinto",
+      "American Tour",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Franco Colapinto",
+      "Evento": "2026 American Tour"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "American Tour · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Franco Colapinto"
+          },
+          {
+            "icon": "flag",
+            "label": "Event",
+            "value": "2026 American Tour"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Franco Colapinto for the 2026 American Tour."
+      }
+    }
+  },
+  "Casco Oliver Bearman — 2026": {
+    "name": "Oliver Bearman Helmet — 2026",
+    "desc": "Papercraft helmet of Oliver Bearman for 2026.",
+    "tags": [
+      "Helmet",
+      "Bearman",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "F1 helmet",
+      "Piloto": "Oliver Bearman"
+    },
+    "pepakura": {
+      "title": "Pepakura preview",
+      "desc": "Pepakura views of the model."
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "kind": "Papercraft helmet",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Driver",
+            "value": "Oliver Bearman"
+          }
+        ],
+        "formatLabel": "Printable",
+        "desc": "Papercraft helmet of Oliver Bearman for 2026."
+      }
+    }
+  },
   "Ferrari 296 GT3 #51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)": {
     "name": "Ferrari 296 GT3 #51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)",
     "desc": "Scale papercraft model of the #51 Ferrari 296 GT3 from AF Corse-Francorchamps Motors. Alessandro Pier Guidi and Alessio Rovera won the drivers’ title in the 2024 GT World Challenge Europe Endurance Cup with this car; in 2025, the trio, joined by Vincent Abril, won the 24 Hours of Spa outright. Includes bodywork details, wings, and a display stand. Printing on 200 g cardstock is recommended for the best results.<br><br><b>Downloading this model, whether free or paid, does not grant permission to modify, redistribute, or upload MW3 models to other sites without the author’s express permission.</b>",

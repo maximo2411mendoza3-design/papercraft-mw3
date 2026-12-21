@@ -844,6 +844,382 @@
     }
   },
   {
+    "name": "Casco Charles Leclerc — 2026",
+    "desc": "Casco de papercraft de Charles Leclerc para 2026.",
+    "tags": [
+      "Casco",
+      "Leclerc",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Charles Leclerc"
+    },
+    "imgs": [
+      "imgs/LCDR1.png",
+      "imgs/LCDR2.png",
+      "imgs/LCDR3.png",
+      "imgs/LCDR4.png"
+    ],
+    "file": "https://ko-fi.com/s/edb9494de7",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/LCDR5.png",
+        "imgs/LCDR6.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Charles Leclerc"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Charles Leclerc para 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Oscar Piastri — 2026",
+    "desc": "Casco de papercraft de Oscar Piastri para 2026.",
+    "tags": [
+      "Casco",
+      "Piastri",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Oscar Piastri"
+    },
+    "imgs": [
+      "imgs/PISTR1.png",
+      "imgs/PISTR2.png",
+      "imgs/PISTR3.png",
+      "imgs/PISTR4.png"
+    ],
+    "file": "https://ko-fi.com/s/3a4a035eb4",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/PISTR5.png",
+        "imgs/PISTR6.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Oscar Piastri"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Oscar Piastri para 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Lewis Hamilton — GP de Mónaco 2026",
+    "desc": "Casco de papercraft de Lewis Hamilton para el GP de Mónaco 2026.",
+    "tags": [
+      "Casco",
+      "Hamilton",
+      "GP Mónaco",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Lewis Hamilton",
+      "Evento": "GP de Mónaco 2026"
+    },
+    "imgs": [
+      "imgs/HMD1.png",
+      "imgs/HMD2.png",
+      "imgs/HMD3.png",
+      "imgs/HMD4.png"
+    ],
+    "file": "https://ko-fi.com/s/3a4a035eb4",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/HMD5.png",
+        "imgs/HMD6.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "GP de Mónaco · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Lewis Hamilton"
+          },
+          {
+            "icon": "flag",
+            "label": "Evento",
+            "value": "GP de Mónaco 2026"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Lewis Hamilton para el GP de Mónaco 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Lando Norris — Champion Special 2026",
+    "desc": "Casco de papercraft de Lando Norris — Champion Special 2026.",
+    "tags": [
+      "Casco",
+      "Norris",
+      "Champion Special",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Lando Norris",
+      "Evento": "Champion Special 2026"
+    },
+    "imgs": [
+      "imgs/NRR1.png",
+      "imgs/NRR2.png",
+      "imgs/NRR3.png",
+      "imgs/NRR4.png",
+      "imgs/NRR5.png"
+    ],
+    "file": "https://ko-fi.com/s/406c82083e",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "cardV2": {
+      "subtitle": "Champion Special · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Lando Norris"
+          },
+          {
+            "icon": "flag",
+            "label": "Edición",
+            "value": "Champion Special 2026"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Lando Norris — Champion Special 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Franco Colapinto — GP de Brasil 2026",
+    "desc": "Casco de papercraft de Franco Colapinto para el GP de Brasil 2026.",
+    "tags": [
+      "Casco",
+      "Colapinto",
+      "GP Brasil",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Franco Colapinto",
+      "Evento": "GP de Brasil 2026"
+    },
+    "imgs": [
+      "imgs/COLS1.png",
+      "imgs/COLS2.png",
+      "imgs/COLS3.png",
+      "imgs/COLS4.png"
+    ],
+    "file": "https://ko-fi.com/s/f289280cf3",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/COLS5.png",
+        "imgs/COLS6.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "GP de Brasil · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Franco Colapinto"
+          },
+          {
+            "icon": "flag",
+            "label": "Evento",
+            "value": "GP de Brasil 2026"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Franco Colapinto para el GP de Brasil 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Franco Colapinto — American Tour 2026",
+    "desc": "Casco de papercraft de Franco Colapinto para American Tour 2026.",
+    "tags": [
+      "Casco",
+      "Colapinto",
+      "American Tour",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Franco Colapinto",
+      "Evento": "American Tour 2026"
+    },
+    "imgs": [
+      "imgs/PLO1.png",
+      "imgs/PLO2.png",
+      "imgs/PLO3.png"
+    ],
+    "file": "https://ko-fi.com/s/47de6ff6d4",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/PLO4.png",
+        "imgs/PLO5.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "American Tour · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Franco Colapinto"
+          },
+          {
+            "icon": "flag",
+            "label": "Evento",
+            "value": "American Tour 2026"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Franco Colapinto para American Tour 2026."
+      }
+    }
+  },
+  {
+    "name": "Casco Oliver Bearman — 2026",
+    "desc": "Casco de papercraft de Oliver Bearman para 2026.",
+    "tags": [
+      "Casco",
+      "Bearman",
+      "2026"
+    ],
+    "meta": {
+      "Auto": "Casco F1",
+      "Piloto": "Oliver Bearman"
+    },
+    "imgs": [
+      "imgs/SRFL1.png",
+      "imgs/SRFL2.png",
+      "imgs/SRFL3.png",
+      "imgs/SRFL4.png"
+    ],
+    "file": "https://ko-fi.com/s/6cd14c9acc",
+    "cardClass": "premium",
+    "isPremium": true,
+    "isCasco": true,
+    "price": 4.5,
+    "priceCurrency": "USD",
+    "pepakura": {
+      "title": "Vista previa en Pepakura",
+      "desc": "Vistas del modelo en Pepakura.",
+      "imgs": [
+        "imgs/SRFL5.png",
+        "imgs/SRFL6.png"
+      ]
+    },
+    "cardV2": {
+      "subtitle": "F1 · 2026",
+      "year": "2026",
+      "format": "PDF",
+      "pepakura": "PDO",
+      "kind": "Casco papercraft",
+      "modal": {
+        "rows": [
+          {
+            "icon": "driver",
+            "label": "Piloto",
+            "value": "Oliver Bearman"
+          }
+        ],
+        "formatLabel": "Imprimible",
+        "desc": "Casco de papercraft de Oliver Bearman para 2026."
+      }
+    }
+  },
+  {
     "name": "Ferrari 296 GT3 #51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)",
     "desc": "Modelo a escala del Ferrari 296 GT3 del equipo AF Corse-Francorchamps Motors, auto #51, en papercraft. Con este auto, Alessandro Pier Guidi y Alessio Rovera se consagraron campeones de pilotos en la Endurance Cup del GT World Challenge Europe 2024, y en 2025 el trío, junto a Vincent Abril, ganó de forma absoluta las 24 Horas de Spa. Incluye detalles de carrocería, alerones y soporte de exhibición. Recomendado imprimir en cartulina de 200g para obtener el mejor resultado.<br><br><b>La descarga, ya sea gratuita o de pago, no otorga derecho a modificar, redistribuir ni subir a otros sitios los modelos de MW3 sin autorización expresa del autor.</b>",
     "scale": "1:20",
