@@ -1031,6 +1031,45 @@
     .news-section .news-intro { margin-bottom: 16px; }
     .news-section .category-grid { margin-top: 16px; }
     .news-empty { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .discount-band {
+      width: 100vw; margin: 18px calc(50% - 50vw) 24px; padding: 24px 20px 28px;
+      overflow: hidden; background: #b4232f; color: #FFFFFF;
+    }
+    .discount-band-inner { max-width: 1000px; margin: 0 auto; }
+    .discount-band-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .discount-band-heading h2 { margin: 0; color: #FFFFFF; font-size: clamp(1.25rem, 2.5vw, 1.7rem); }
+    .discount-band-heading p { margin: 4px 0 0; color: rgba(255,255,255,0.72); font-size: 0.82rem; }
+    .discount-band-mark {
+      display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; padding: 7px 9px;
+      border-radius: 9px; background: #e63946; color: #FFFFFF; font-size: 0.75rem; font-weight: 800;
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .discount-band-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .discount-band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .discount-card {
+      min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
+      background: #191919; color: #FFFFFF; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .discount-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.45); }
+    .discount-card:focus-visible { outline: 2px solid #ff6b6b; outline-offset: 3px; }
+    .discount-card-image { position: relative; aspect-ratio: 1.35 / 1; overflow: hidden; background: #242424; }
+    .discount-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+    .discount-card:hover .discount-card-image img { transform: scale(1.04); }
+    .discount-card-badge {
+      position: absolute; top: 9px; left: 9px; padding: 6px 8px; border-radius: 7px;
+      background: #e63946; color: #FFFFFF; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em;
+    }
+    .discount-card-body { display: flex; min-height: 126px; flex-direction: column; padding: 11px; }
+    .discount-card-title { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: #FFFFFF; font-size: 0.78rem; font-weight: 650; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .discount-card-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-top: 8px; }
+    .discount-card-old { color: rgba(255,255,255,0.56); font-size: 0.72rem; }
+    .discount-card-new { color: #ff777e; font-size: 1rem; font-weight: 800; }
+    .discount-card-cta { margin-top: auto; padding-top: 10px; color: rgba(255,255,255,0.88); font-size: 0.72rem; font-weight: 700; }
+    @media (max-width: 700px) {
+      .discount-band { padding: 20px 14px 22px; }
+      .discount-band-grid { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+      .discount-card { flex: 0 0 min(72vw, 260px); scroll-snap-align: start; }
+    }
     .faq-about-copy h3 { margin-bottom: 12px; color: var(--text); font-size: 0.92rem; line-height: 1.4; }
     .faq-about-copy p + p { margin-top: 10px; }
     @keyframes about-section-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -3183,6 +3222,62 @@ function buildMw3NewsSection(list) {
     <h2 id="news-mw3-title">Novedades</h2>
     <p class="news-intro">Los cuatro modelos incorporados más recientemente aparecen primero.</p>
     ${cards}
+  </section>${buildMw3DiscountSection(list)}`;
+}
+
+const DISCOUNTED_MODEL_LINKS = [
+  { link: 'https://ko-fi.com/s/877cf3750d', title: 'Max Verstappen — Nürburgring NLS · Escala 1:20' },
+  { link: 'https://ko-fi.com/s/26cb0dfb84', title: 'Ferrari 296 GT3 n.º 51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)' },
+  { link: 'https://ko-fi.com/s/6b4c24c5b6', title: 'Pack McLaren F1 2026 — Diseño base + diseño especial OKX (GP de Italia y GP de Madrid)' },
+  { link: 'https://ko-fi.com/s/9f537200a1', title: 'Visa Cash App RB (Racing Bulls) — GP de Japón 2026' }
+];
+
+function buildMw3DiscountSection(list) {
+  const discountModels = DISCOUNTED_MODEL_LINKS.map(promotion => {
+    const model = models.find(candidate => candidate.file === promotion.link);
+    if (!model) {
+      console.error(`No se encontró el modelo de descuento con enlace ${promotion.link}.`);
+      return null;
+    }
+    if (!Number.isFinite(Number(model.price)) || Number(model.price) <= 0 || !model.imgs || !model.imgs[0]) {
+      console.error(`El modelo de descuento "${model.name}" no tiene precio o imagen válidos.`);
+      return null;
+    }
+    return { model, title: promotion.title };
+  }).filter(promotion => promotion && list.includes(promotion.model));
+  if (!discountModels.length) return '';
+
+  const cards = discountModels.map(({ model, title }) => {
+    const pricing = getPricing(model);
+    const discountedPrice = Math.round(pricing.price * 0.6 * 100) / 100;
+    const image = model.imgs[0];
+    return `<a class="discount-card" href="${model.file}" target="_blank" rel="noopener noreferrer" aria-label="Comprar ${title} con 40% de descuento en Ko-fi">
+      <div class="discount-card-image">
+        <img src="${cardImageSrc(image)}" alt="${title}"${imageDimensionAttributes(image)} loading="lazy" decoding="async">
+        <span class="discount-card-badge">40% OFF</span>
+      </div>
+      <div class="discount-card-body">
+        <span class="discount-card-title">${title}</span>
+        <span class="discount-card-prices">
+          <del class="discount-card-old">${pricing.originalPrice}</del>
+          <strong class="discount-card-new">${pricing.currency} $${discountedPrice.toFixed(2)}</strong>
+        </span>
+        <span class="discount-card-cta">Comprar</span>
+      </div>
+    </a>`;
+  }).join('');
+
+  return `<section class="discount-band" id="discounts-mw3" aria-labelledby="discounts-mw3-title">
+    <div class="discount-band-inner">
+      <div class="discount-band-heading">
+        <span class="discount-band-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>40% OFF</span>
+        <div>
+          <h2 id="discounts-mw3-title">Descuentos</h2>
+          <p>Elegí tu modelo con 40% de descuento.</p>
+        </div>
+      </div>
+      <div class="discount-band-grid">${cards}</div>
+    </div>
   </section>`;
 }
 
