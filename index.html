@@ -3247,10 +3247,10 @@ function buildMw3NewsSection(list) {
 }
 
 const DISCOUNTED_MODEL_LINKS = [
-  { link: 'https://ko-fi.com/s/877cf3750d', title: 'Max Verstappen — Nürburgring NLS · Escala 1:20' },
-  { link: 'https://ko-fi.com/s/26cb0dfb84', title: 'Ferrari 296 GT3 n.º 51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)' },
-  { link: 'https://ko-fi.com/s/6b4c24c5b6', title: 'Pack McLaren F1 2026 — Diseño base + diseño especial OKX (GP de Italia y GP de Madrid)' },
-  { link: 'https://ko-fi.com/s/9f537200a1', title: 'Visa Cash App RB (Racing Bulls) — GP de Japón 2026' }
+  { modelName: 'Ferrari 296 GT3 #31 — Emil Frey Racing (Max Verstappen, NLS9 2025)', title: 'Max Verstappen — Nürburgring NLS · Escala 1:20' },
+  { modelName: 'Ferrari 296 GT3 #51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)', title: 'Ferrari 296 GT3 n.º 51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)' },
+  { modelName: 'McLaren MCL40 F1 2026 — Pack Livery Base + Livery Especial OKX + Number Boards', title: 'Pack McLaren F1 2026 — Diseño base + diseño especial OKX (GP de Italia y GP de Madrid)' },
+  { modelName: 'Visa Cash App F1 2026 — Liam Lawson · GP Japón "Sakura"', title: 'Visa Cash App RB (Racing Bulls) — GP de Japón 2026' }
 ];
 const DISCOUNT_ENDS_AT = Date.parse('2027-01-01T00:00:00-03:00');
 let discountCountdownTimer = null;
@@ -3292,7 +3292,7 @@ function initDiscountCountdown() {
 
 function buildMw3DiscountSection(list) {
   const discountModels = DISCOUNTED_MODEL_LINKS.map(promotion => {
-    const model = models.find(candidate => candidate.file === promotion.link);
+    const model = models.find(candidate => candidate.name === promotion.modelName);
     if (!model) {
       console.error(`No se encontró el modelo de descuento con enlace ${promotion.link}.`);
       return null;
@@ -3804,7 +3804,7 @@ function openModalV2(m, idx) {
       <div class="m2-secure">${shieldIcon} El archivo todavía no está disponible</div>`;
   } else if (m.isPremium) {
     const p = getPricing(m);
-    const isDiscounted = DISCOUNTED_MODEL_LINKS.some(promotion => promotion.link === m.file);
+    const isDiscounted = DISCOUNTED_MODEL_LINKS.some(promotion => promotion.modelName === m.name);
     const discountedPrice = isDiscounted
       ? `${p.currency} $${(Math.round(p.price * 0.6 * 100) / 100).toFixed(2)}`
       : '';
