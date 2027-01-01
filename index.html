@@ -1032,58 +1032,80 @@
     .news-section .category-grid { margin-top: 16px; }
     .news-empty { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
     .discount-band {
-      position: relative; z-index: 1; width: 100vw; margin: 18px calc(50% - 50vw) 24px; padding: 24px 20px 28px;
-      overflow: hidden; background: #b4232f; color: #FFFFFF;
+      position: relative; z-index: 1; width: 100vw; margin: 18px calc(50% - 50vw) 24px;
+      overflow: hidden; color: #FFFFFF; background: linear-gradient(120deg, #7f1722 0%, #b4232f 54%, #921d29 100%);
+      border-top: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2);
     }
-    .discount-band-inner { max-width: 1000px; margin: 0 auto; }
-    .discount-band-content { min-width: 0; }
-    .discount-band-side-logo { display: none; }
-    .discount-band-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .discount-band-heading h2 { margin: 0; color: #FFFFFF; font-size: clamp(1.25rem, 2.5vw, 1.7rem); }
-    .discount-band-heading p { margin: 4px 0 0; color: rgba(255,255,255,0.72); font-size: 0.82rem; }
-    .discount-countdown { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -5px 0 16px; }
+    .discount-band-inner {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+      align-items: stretch; gap: clamp(20px, 4vw, 64px); max-width: 1320px; min-height: 440px; margin: 0 auto;
+      padding: clamp(24px, 4vw, 52px);
+    }
+    .discount-band-visual { position: relative; height: clamp(340px, 38vw, 460px); min-height: 340px; overflow: hidden; border: 1px solid rgba(255,255,255,0.24); border-radius: 16px; background: #45151a; box-shadow: 0 14px 36px rgba(49,0,6,0.24); }
+    .discount-carousel-slide { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; opacity: 0; transform: translate3d(24px, 12px, 0) scale(0.94) rotate(1deg); transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .discount-carousel-slide.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0); }
+    .discount-band-image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 54%; }
+    .discount-carousel-slide.is-active .discount-band-image { animation: discount-carousel-float 3.8s ease-in-out infinite; }
+    @keyframes discount-carousel-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .discount-carousel-caption { position: absolute; bottom: 11px; left: 12px; padding: 5px 8px; border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; background: rgba(68,16,22,0.82); color: #FFFFFF; font-size: 0.68rem; font-weight: 750; line-height: 1.2; pointer-events: none; }
+    .discount-carousel-control {
+      position: absolute; z-index: 2; top: 50%; display: grid; width: 40px; height: 40px; place-items: center;
+      border: 1px solid rgba(255,255,255,0.76); border-radius: 50%; background: rgba(91,13,22,0.82); color: #FFFFFF;
+      cursor: pointer; transform: translateY(-50%); transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .discount-carousel-control:hover { background: #e63946; transform: translateY(-50%) scale(1.06); }
+    .discount-carousel-control:focus-visible, .discount-carousel-dot:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    .discount-carousel-control svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .discount-carousel-control.previous { left: 12px; }
+    .discount-carousel-control.next { right: 12px; }
+    .discount-carousel-dots { position: absolute; z-index: 2; right: 0; bottom: 12px; left: 0; display: flex; justify-content: center; gap: 7px; }
+    .discount-carousel-dot { width: 9px; height: 9px; padding: 0; border: 1px solid #FFFFFF; border-radius: 50%; background: rgba(255,255,255,0.38); cursor: pointer; }
+    .discount-carousel-dot[aria-current="true"] { width: 23px; border-radius: 999px; background: #e63946; }
+    .discount-carousel-count { position: absolute; z-index: 2; right: 12px; bottom: 10px; padding: 4px 7px; border: 1px solid rgba(255,255,255,0.3); border-radius: 99px; background: rgba(91,13,22,0.8); color: #FFFFFF; font-size: 0.68rem; font-variant-numeric: tabular-nums; }
+    .discount-band-content { display: flex; min-width: 0; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .discount-band-heading { --discount-band-heading-size: clamp(1.65rem, 3.2vw, 2.7rem); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .discount-band-heading h2 { margin: 0; color: #FFFFFF; font-size: var(--discount-band-heading-size); line-height: 1.08; letter-spacing: -0.035em; }
+    .discount-band-heading p { margin: 7px 0 0; color: rgba(255,255,255,0.84); font-size: 0.92rem; }
+    .discount-band-mark {
+      display: inline-flex; min-height: 58px; flex: 0 0 auto; align-items: center; gap: 7px; padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.82); border-radius: 11px; background: #e63946; color: #FFFFFF;
+      font: inherit; font-size: var(--discount-band-heading-size); font-weight: 950; line-height: 1.08; letter-spacing: -0.035em; white-space: nowrap;
+      box-shadow: 0 7px 20px rgba(67,0,8,0.35); cursor: pointer; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .discount-band-mark:hover { transform: translateY(-2px) scale(1.04); background: #ff5260; box-shadow: 0 10px 24px rgba(67,0,8,0.42); }
+    .discount-band-mark:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    .discount-band-mark svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .discount-band-subtitle { margin: 0 0 15px; color: rgba(255,255,255,0.88); font-size: 1rem; line-height: 1.55; }
+    .discount-countdown { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
     .discount-countdown-label { color: rgba(255,255,255,0.9); font-size: 0.76rem; font-weight: 650; }
     .discount-countdown-units { display: flex; gap: 6px; }
-    .discount-countdown-unit { display: flex; min-width: 48px; flex-direction: column; align-items: center; padding: 5px 7px; border: 1px solid rgba(255,255,255,0.24); border-radius: 7px; background: rgba(0,0,0,0.14); }
+    .discount-countdown-unit { display: flex; min-width: 48px; flex-direction: column; align-items: center; padding: 6px 7px; border: 1px solid rgba(255,255,255,0.3); border-radius: 7px; background: rgba(91,13,22,0.24); }
     .discount-countdown-unit strong { font-size: 0.92rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .discount-countdown-unit small { margin-top: 2px; color: rgba(255,255,255,0.75); font-size: 0.55rem; line-height: 1; text-transform: uppercase; }
-    .discount-band-mark {
-      display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; padding: 7px 9px;
-      border-radius: 9px; background: #e63946; color: #FFFFFF; font-size: 0.75rem; font-weight: 800;
-      letter-spacing: 0.02em; white-space: nowrap;
+    .discount-countdown-unit small { margin-top: 2px; color: rgba(255,255,255,0.82); font-size: 0.55rem; line-height: 1; text-transform: uppercase; }
+    .discount-band-prices { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+    .discount-band-old { color: rgba(255,255,255,0.56); font-size: 1rem; }
+    .discount-band-new { color: #FFFFFF; font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 850; }
+    .discount-band-purchase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; width: 100%; }
+    .discount-band-payhip { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+    .discount-band-button {
+      display: inline-flex; min-height: 50px; width: 100%; align-items: center; justify-content: center; padding: 10px 16px;
+      border: 1px solid #FFFFFF; border-radius: 9px; background: #FFFFFF; color: #9e1b29;
+      font-size: 0.9rem; font-weight: 800; text-align: center; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease;
     }
-    .discount-band-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .discount-band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .discount-card {
-      display: block; width: 100%; padding: 0; font: inherit; text-align: left; cursor: pointer;
-      min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
-      background: #191919; color: #FFFFFF; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .discount-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.45); }
-    .discount-card:focus-visible { outline: 2px solid #ff6b6b; outline-offset: 3px; }
-    .discount-card-image { position: relative; aspect-ratio: 1.35 / 1; overflow: hidden; background: #242424; }
-    .discount-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
-    .discount-card:hover .discount-card-image img { transform: scale(1.04); }
-    .discount-card-badge {
-      position: absolute; top: 9px; left: 9px; padding: 6px 8px; border-radius: 7px;
-      background: #e63946; color: #FFFFFF; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em;
-    }
-    .discount-card-body { display: flex; min-height: 126px; flex-direction: column; padding: 11px; }
-    .discount-card-title { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: #FFFFFF; font-size: 0.78rem; font-weight: 650; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-    .discount-card-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-top: 8px; }
-    .discount-card-old { color: rgba(255,255,255,0.56); font-size: 0.72rem; }
-    .discount-card-new { color: #ff777e; font-size: 1rem; font-weight: 800; }
-    .discount-card-cta { margin-top: auto; padding-top: 10px; color: rgba(255,255,255,0.88); font-size: 0.72rem; font-weight: 700; }
-    @media (max-width: 700px) {
-      .discount-band { padding: 20px 14px 22px; }
-      .discount-band-grid { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-      .discount-card { flex: 0 0 min(72vw, 260px); scroll-snap-align: start; }
-    }
+    .discount-band-button:hover { transform: translateY(-2px); background: #ffe8e9; }
+    .discount-band-button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    .discount-band-payment-note { color: rgba(255,255,255,0.9); font-size: 0.7rem; font-weight: 650; line-height: 1.3; text-align: center; }
+    .discount-band-note { margin-top: 12px; color: rgba(255,255,255,0.55); font-size: 0.72rem; line-height: 1.4; }
     .dark-theme .m2-pill.m2-buy.m2-buy-discount { background: #d62828; border-color: #d62828; }
     .dark-theme .m2-pill.m2-buy.m2-buy-discount:hover { background: #b91c1c; border-color: #b91c1c; }
-    @media (min-width: 1280px) {
-      .discount-band-inner { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 1000px) minmax(100px, 1fr); gap: 16px; max-width: 1420px; align-items: center; }
-      .discount-band-side-logo { display: block; width: 100%; max-width: 160px; height: auto; justify-self: center; object-fit: contain; }
+    @media (max-width: 760px) {
+      .discount-band-inner { grid-template-columns: 1fr; gap: 22px; padding: 20px 16px 24px; }
+      .discount-band-visual { height: clamp(240px, 65vw, 340px); min-height: 240px; max-height: 340px; }
+      .discount-band-heading { align-items: flex-start; }
+      .discount-band-purchase { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .discount-carousel-slide, .discount-band-image { animation: none; transition: none; }
     }
     .faq-about-copy h3 { margin-bottom: 12px; color: var(--text); font-size: 0.92rem; line-height: 1.4; }
     .faq-about-copy p + p { margin-top: 10px; }
@@ -1874,6 +1896,13 @@
     .card.v2 .v2-kind { font-size: 0.7rem; color: var(--muted); }
     .card.v2 .v2-btn { background: var(--purchase-emerald); color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 0.8rem 1.35rem; border-radius: 9px; white-space: nowrap; }
     .card.v2 .v2-btn.v2-btn-purchase { margin-left: auto; }
+    .card.v2 .v2-discount-badge { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 7px 10px; border: 1px solid rgba(255,255,255,0.82); border-radius: 8px; background: #e63946; color: #FFFFFF; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.03em; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    .card.v2 .v2-foot.v2-foot-discounted { align-items: stretch; flex-direction: column; gap: 7px; }
+    .card.v2 .v2-discount-prices { display: flex; flex-wrap: wrap; width: 100%; align-items: baseline; gap: 6px; }
+    .card.v2 .v2-discount-prices del { color: var(--muted); font-size: 0.72rem; }
+    .card.v2 .v2-discount-prices strong { color: #d62828; font-size: 0.95rem; font-weight: 850; }
+    .card.v2 .v2-discount-flag { margin-left: auto; padding: 3px 6px; border-radius: 5px; background: #d62828; color: #FFFFFF; font-size: 0.65rem; font-weight: 850; white-space: nowrap; }
+    .card.v2 .v2-foot.v2-foot-discounted .v2-btn { width: 100%; margin-left: 0; background: #d62828; text-align: center; white-space: normal; }
 
     /* ══ MODAL V2 — diseño unificado para modelos descargables ══ */
     #m2 { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.85); overflow: auto; padding: 2.5vh 1rem; }
@@ -2928,6 +2957,11 @@ function getPricing(m) {
   return { currency, price, originalPrice };
 }
 
+function getDiscountedPrice(model, promotion) {
+  const { price } = getPricing(model);
+  return Math.round(price * (1 - promotion.discountPercent / 100) * 100) / 100;
+}
+
 function buildMiniCard(m, idx) {
   const deckCards = m.liveries.map(liv =>
     `<div class="livery-card">
@@ -3042,6 +3076,7 @@ function getPepakuraPreviewImages(model) {
 function buildCardV2(m, idx) {
   const c = m.cardV2 || {};
   const meta = m.meta || {};
+  const discountPromotion = DISCOUNTED_MODEL_LINKS.find(promotion => promotion.modelName === m.name);
   const previewImgs = m.imgs.slice(0, m.singleCover ? 1 : 2);
   const imgs = previewImgs.map((src, i) =>
     `<img src="${cardImageSrc(src)}" alt="${m.name} — foto ${i+1} del modelo de papercraft"${imageDimensionAttributes(src)} class="${i===0?'active':''}" loading="${idx === 1 && i === 0 ? 'eager' : 'lazy'}" ${idx === 1 && i === 0 ? 'fetchpriority="high"' : ''} decoding="async">`
@@ -3065,17 +3100,31 @@ function buildCardV2(m, idx) {
     priceLabel = 'Próximamente';
   } else if (m.isPremium) {
     const p = getPricing(m);
-    priceLabel = p.originalPrice;
+    priceLabel = discountPromotion
+      ? `${p.currency} $${getDiscountedPrice(m, discountPromotion).toFixed(2)}`
+      : p.originalPrice;
   } else {
     priceLabel = 'Gratis';
   }
   const purchaseAvailable = m.isPremium && typeof m.file === 'string' && m.file !== '#';
-  const priceAction = purchaseAvailable ? `Comprar ${priceLabel}` : m.file === '#' ? 'Próximamente' : 'Descargar gratis';
+  const priceAction = purchaseAvailable
+    ? `Comprar ${priceLabel}${discountPromotion ? ` · ${discountPromotion.discountPercent}% OFF` : ''}`
+    : m.file === '#' ? 'Próximamente' : 'Descargar gratis';
   const priceActionClass = purchaseAvailable ? ' v2-btn-purchase' : '';
   const stat = (key, value, label) =>
     `<div class="v2-stat">${v2Icons[key]}<b>${value}</b><span>${label}</span></div>`;
-  return `<div class="card v2 ${m.cardClass||''}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="Ver detalle de ${m.name}">
-    <div class="card-gallery">${imgs}${dots}</div>
+  const discountPriceMarkup = discountPromotion
+    ? `<div class="v2-discount-prices">
+        <del>${getPricing(m).originalPrice}</del>
+        <strong>${priceLabel}</strong>
+        <span class="v2-discount-flag">${discountPromotion.discountPercent}% OFF</span>
+      </div>`
+    : '';
+  const cardAriaLabel = discountPromotion
+    ? `Ver detalle de ${m.name} con ${discountPromotion.discountPercent}% de descuento`
+    : `Ver detalle de ${m.name}`;
+  return `<div class="card v2 ${m.cardClass||''}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="${cardAriaLabel}">
+    <div class="card-gallery">${imgs}${discountPromotion ? `<span class="v2-discount-badge">${discountPromotion.discountPercent}% OFF</span>` : ''}${dots}</div>
     <div class="v2-body">
       <div class="v2-name">${title}</div>
       <div class="v2-sub">${subtitle}</div>
@@ -3085,8 +3134,9 @@ function buildCardV2(m, idx) {
         ${stat('pepakura', pepakura, 'Pepakura')}
         ${stat('scale', scale, 'Escala')}
       </div>
-      <div class="v2-foot">
+      <div class="v2-foot${discountPromotion ? ' v2-foot-discounted' : ''}">
         <span class="v2-kind">${kind}</span>
+        ${discountPriceMarkup}
         <span class="v2-btn${priceActionClass}">${priceAction}</span>
       </div>
     </div>
@@ -3247,13 +3297,42 @@ function buildMw3NewsSection(list) {
 }
 
 const DISCOUNTED_MODEL_LINKS = [
-  { modelName: 'Ferrari 296 GT3 #31 — Emil Frey Racing (Max Verstappen, NLS9 2025)', title: 'Max Verstappen — Nürburgring NLS · Escala 1:20' },
-  { modelName: 'Ferrari 296 GT3 #51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)', title: 'Ferrari 296 GT3 n.º 51 — AF Corse-Francorchamps Motors (GT World Challenge Europe)' },
-  { modelName: 'McLaren MCL40 F1 2026 — Pack Livery Base + Livery Especial OKX + Number Boards', title: 'Pack McLaren F1 2026 — Diseño base + diseño especial OKX (GP de Italia y GP de Madrid)' },
-  { modelName: 'Visa Cash App F1 2026 — Liam Lawson · GP Japón "Sakura"', title: 'Visa Cash App RB (Racing Bulls) — GP de Japón 2026' }
+  {
+    modelName: 'McLaren F1 2026 — Lando Norris · Silverstone GP Livery',
+    title: 'McLaren F1 2026 · Livery especial del GP de Gran Bretaña',
+    discountPercent: 60,
+    payhipLink: 'https://payhip.com/buy?s=1&cart_links%5B%5D=CDwGc&qty%5BCDwGc%5D=1'
+  }
 ];
-const DISCOUNT_ENDS_AT = Date.parse('2027-01-01T00:00:00-03:00');
+const DISCOUNT_ENDS_AT = Date.parse('2027-01-30T00:00:00-03:00');
 let discountCountdownTimer = null;
+let discountCarouselTimer = null;
+let discountCarouselObserver = null;
+
+function initDiscountCarousel() {
+  if (discountCarouselTimer !== null) window.clearInterval(discountCarouselTimer);
+  if (discountCarouselObserver !== null) discountCarouselObserver.disconnect();
+  discountCarouselTimer = null;
+  discountCarouselObserver = null;
+
+  const carousel = document.getElementById('discount-carousel');
+  if (!carousel) return;
+  const slides = carousel.querySelectorAll('.discount-carousel-slide');
+  if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let isInView = !('IntersectionObserver' in window);
+  if ('IntersectionObserver' in window) {
+    discountCarouselObserver = new IntersectionObserver(entries => {
+      isInView = entries[0].isIntersecting;
+    });
+    discountCarouselObserver.observe(carousel);
+  }
+  discountCarouselTimer = window.setInterval(() => {
+    if (isInView && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+      moveDiscountCarousel(1);
+    }
+  }, 4200);
+}
 
 function updateDiscountCountdown() {
   const countdown = document.getElementById('discount-countdown');
@@ -3282,6 +3361,7 @@ function updateDiscountCountdown() {
 function initDiscountCountdown() {
   if (discountCountdownTimer) window.clearInterval(discountCountdownTimer);
   discountCountdownTimer = null;
+  initDiscountCarousel();
   if (!document.getElementById('discount-countdown')) return;
 
   updateDiscountCountdown();
@@ -3290,54 +3370,76 @@ function initDiscountCountdown() {
   }
 }
 
+function setDiscountCarouselSlide(index) {
+  const carousel = document.getElementById('discount-carousel');
+  if (!carousel) return;
+  const slides = Array.from(carousel.querySelectorAll('.discount-carousel-slide'));
+  if (!slides.length) return;
+  const activeIndex = (index + slides.length) % slides.length;
+  slides.forEach((slide, slideIndex) => {
+    const active = slideIndex === activeIndex;
+    slide.classList.toggle('is-active', active);
+    slide.setAttribute('aria-hidden', String(!active));
+    slide.tabIndex = active ? 0 : -1;
+  });
+  carousel.querySelectorAll('.discount-carousel-dot').forEach((dot, dotIndex) => {
+    dot.setAttribute('aria-current', String(dotIndex === activeIndex));
+  });
+  const counter = carousel.querySelector('.discount-carousel-count');
+  if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+}
+
+function moveDiscountCarousel(delta) {
+  const carousel = document.getElementById('discount-carousel');
+  if (!carousel) return;
+  const slides = Array.from(carousel.querySelectorAll('.discount-carousel-slide'));
+  const activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
+  setDiscountCarouselSlide((activeIndex + delta + slides.length) % slides.length);
+}
+
 function buildMw3DiscountSection(list) {
-  const discountModels = DISCOUNTED_MODEL_LINKS.map(promotion => {
-    const model = models.find(candidate => candidate.name === promotion.modelName);
-    if (!model) {
-      console.error(`No se encontró el modelo de descuento con enlace ${promotion.link}.`);
-      return null;
-    }
-    if (!Number.isFinite(Number(model.price)) || Number(model.price) <= 0 || !model.imgs || !model.imgs[0]) {
-      console.error(`El modelo de descuento "${model.name}" no tiene precio o imagen válidos.`);
-      return null;
-    }
-    return { model, title: promotion.title };
-  }).filter(promotion => promotion && list.includes(promotion.model));
-  if (!discountModels.length) return '';
-
-  const cards = discountModels.map(({ model, title }) => {
-    const pricing = getPricing(model);
-    const discountedPrice = Math.round(pricing.price * 0.6 * 100) / 100;
-    const image = model.imgs[0];
-    return `<button type="button" class="discount-card" onclick="openModal(${models.indexOf(model)})" aria-label="Ver publicación de ${title} con 40% de descuento">
-      <div class="discount-card-image">
-        <img src="${cardImageSrc(image)}" alt="${title}"${imageDimensionAttributes(image)} loading="lazy" decoding="async">
-        <span class="discount-card-badge">40% OFF</span>
-      </div>
-      <div class="discount-card-body">
-        <span class="discount-card-title">${title}</span>
-        <span class="discount-card-prices">
-          <del class="discount-card-old">${pricing.originalPrice}</del>
-          <strong class="discount-card-new">${pricing.currency} $${discountedPrice.toFixed(2)}</strong>
-        </span>
-        <span class="discount-card-cta">Ver publicación</span>
-      </div>
-    </button>`;
-  }).join('');
-
+  const promotion = DISCOUNTED_MODEL_LINKS[0];
+  const model = models.find(candidate => candidate.name === promotion.modelName);
+  if (!model) {
+    console.error(`No se encontró el modelo de descuento "${promotion.modelName}".`);
+    return '';
+  }
+  if (!list.includes(model)) return '';
+  if (!Number.isFinite(Number(model.price)) || Number(model.price) <= 0 || !model.imgs || !model.imgs[0]) {
+    console.error(`El modelo de descuento "${model.name}" no tiene precio o imagen válidos.`);
+    return '';
+  }
+  const pricing = getPricing(model);
+  const discountedPrice = getDiscountedPrice(model, promotion);
+  const modelPhotos = model.imgs.map((src, index) => ({ src, type: 'model', label: 'Foto del modelo', index: index + 1 }));
+  const pepakuraPhotos = getPepakuraPreviewImages(model).map((src, index) => ({ src, type: 'pepakura', label: 'Vista previa en Pepakura', index: index + 1 }));
+  const carouselPhotos = modelPhotos.concat(pepakuraPhotos);
+  const modelIndex = models.indexOf(model);
+  const slides = carouselPhotos.map((photo, index) => `<button type="button" class="discount-carousel-slide${index === 0 ? ' is-active' : ''}" aria-label="Abrir publicación de ${promotion.title} con ${promotion.discountPercent}% de descuento" aria-hidden="${index !== 0}" tabindex="${index === 0 ? '0' : '-1'}" onclick="openModal(${modelIndex})">
+      <img class="discount-band-image" src="${cardImageSrc(photo.src)}" alt="${promotion.title} — ${photo.label} ${photo.index}"${imageDimensionAttributes(photo.src)} loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+      <span class="discount-carousel-caption">${photo.label}</span>
+    </button>`).join('');
+  const slideDots = carouselPhotos.map((photo, index) => `<button type="button" class="discount-carousel-dot" aria-label="${photo.type === 'pepakura' ? `Ver vista Pepakura ${photo.index}` : `Ver foto del modelo ${photo.index}`}" aria-current="${index === 0}" onclick="setDiscountCarouselSlide(${index})"></button>`).join('');
   return `<section class="discount-band" id="discounts-mw3" aria-labelledby="discounts-mw3-title">
     <div class="discount-band-inner">
-      <img class="discount-band-side-logo" src="imgs/Gemini_Generated_Image_b834cbb7505b81ff.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="discount-band-visual" id="discount-carousel" role="region" aria-roledescription="carrusel de imágenes" aria-label="Fotos del McLaren F1 2026">
+        ${slides}
+        <button type="button" class="discount-carousel-control previous" aria-label="Foto anterior" onclick="moveDiscountCarousel(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <button type="button" class="discount-carousel-control next" aria-label="Foto siguiente" onclick="moveDiscountCarousel(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        <div class="discount-carousel-dots">${slideDots}</div>
+        <span class="discount-carousel-count" aria-live="off">1 / ${carouselPhotos.length}</span>
+      </div>
       <div class="discount-band-content">
         <div class="discount-band-heading">
-          <span class="discount-band-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>40% OFF</span>
+          <button type="button" class="discount-band-mark" onclick="openModal(${modelIndex})" aria-label="Abrir publicación del McLaren F1 2026 con 60% de descuento"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>60% OFF</button>
           <div>
-            <h2 id="discounts-mw3-title">Descuentos</h2>
-            <p>Elegí tu modelo con 40% de descuento.</p>
+            <h2 id="discounts-mw3-title">McLaren F1 2026</h2>
+            <p>Livery especial del GP de Gran Bretaña · Lando Norris.</p>
           </div>
         </div>
-        <div class="discount-countdown" id="discount-countdown" role="timer" aria-label="Cuenta regresiva: la oferta termina el 31 de diciembre de 2026, hora Argentina">
-          <span class="discount-countdown-label" id="discount-countdown-label">La oferta termina el 31 de diciembre</span>
+        <p class="discount-band-subtitle">Escala 1:24 · PDF listo para imprimir y armar.</p>
+        <div class="discount-countdown" id="discount-countdown" role="timer" aria-label="Cuenta regresiva: la oferta termina el 29 de enero de 2027, hora Argentina">
+          <span class="discount-countdown-label" id="discount-countdown-label">La oferta termina el 29 de enero</span>
           <div class="discount-countdown-units" aria-hidden="true">
             <span class="discount-countdown-unit"><strong data-countdown-unit="days">00</strong><small>Días</small></span>
             <span class="discount-countdown-unit"><strong data-countdown-unit="hours">00</strong><small>Horas</small></span>
@@ -3345,9 +3447,19 @@ function buildMw3DiscountSection(list) {
             <span class="discount-countdown-unit"><strong data-countdown-unit="seconds">00</strong><small>Segundos</small></span>
           </div>
         </div>
-        <div class="discount-band-grid">${cards}</div>
+        <div class="discount-band-prices">
+          <del class="discount-band-old">${pricing.originalPrice}</del>
+          <strong class="discount-band-new">${pricing.currency} $${discountedPrice.toFixed(2)}</strong>
+        </div>
+        <div class="discount-band-purchase">
+          <a class="discount-band-button" href="${model.file}" target="_blank" rel="noopener noreferrer">Comprar en Ko-fi</a>
+          <div class="discount-band-payhip">
+            <a class="discount-band-button" href="${promotion.payhipLink}" target="_blank" rel="noopener noreferrer">Comprar en Payhip</a>
+            <span class="discount-band-payment-note">Acepta más medios de pago</span>
+          </div>
+        </div>
+        <p class="discount-band-note">60% de descuento sobre el precio habitual. La oferta finaliza el 29 de enero de 2027.</p>
       </div>
-      <img class="discount-band-side-logo" src="imgs/Gemini_Generated_Image_b834cbb7505b81ff.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     </div>
   </section>`;
 }
@@ -3758,8 +3870,11 @@ function openModalV2(m, idx) {
   const year = c.year || (metaYearMatch && metaYearMatch[0]) || '—';
   const format = c.format || meta.Formato || 'PDF';
   const pepakuraFormat = c.pepakura || (m2Pepa.length ? 'PDO' : '—');
+  const hasAlternativePayment = DISCOUNTED_MODEL_LINKS.some(promotion => promotion.modelName === m.name);
   const deliveryNote = m.isPremium
-    ? 'Después del pago, Ko-fi habilita la descarga al instante y envía un correo con el enlace al PDF y al PDO. Revisá spam si no lo encontrás.'
+    ? hasAlternativePayment
+      ? 'Después del pago, seguí las indicaciones de Ko-fi o Payhip para acceder a la descarga.'
+      : 'Después del pago, Ko-fi habilita la descarga al instante y envía un correo con el enlace al PDF y al PDO. Revisá spam si no lo encontrás.'
     : 'El botón de descarga abre el enlace del archivo de este modelo. Revisá la página de descarga si necesitás instrucciones adicionales.';
 
   const left = `<div class="m2-left">
@@ -3804,9 +3919,10 @@ function openModalV2(m, idx) {
       <div class="m2-secure">${shieldIcon} El archivo todavía no está disponible</div>`;
   } else if (m.isPremium) {
     const p = getPricing(m);
-    const isDiscounted = DISCOUNTED_MODEL_LINKS.some(promotion => promotion.modelName === m.name);
+    const discountPromotion = DISCOUNTED_MODEL_LINKS.find(promotion => promotion.modelName === m.name);
+    const isDiscounted = Boolean(discountPromotion);
     const discountedPrice = isDiscounted
-      ? `${p.currency} $${(Math.round(p.price * 0.6 * 100) / 100).toFixed(2)}`
+      ? `${p.currency} $${getDiscountedPrice(m, discountPromotion).toFixed(2)}`
       : '';
     const buttonPrice = isDiscounted
       ? discountedPrice
@@ -3814,8 +3930,9 @@ function openModalV2(m, idx) {
       ? `${p.currency} ${Number(p.price).toFixed(2)}`
       : p.originalPrice;
     footer = `<div class="m2-pay one">
-        ${isDiscounted ? `<div class="m2-discount-price" aria-label="Precio original ${p.originalPrice}, precio con 40% de descuento ${discountedPrice}"><del>${p.originalPrice}</del><strong>${discountedPrice}</strong><span>40% OFF</span></div>` : ''}
-        <a class="m2-pill m2-buy${isDiscounted ? ' m2-buy-discount' : ''}" href="${m.file}" target="_blank" rel="noopener noreferrer" aria-label="Comprar por ${buttonPrice}${isDiscounted ? ', con 40% de descuento' : ''}; verificá el total final en Ko-fi"><span>Comprar ${buttonPrice}${isDiscounted ? ' · 40% OFF' : ''}</span></a>
+        ${isDiscounted ? `<div class="m2-discount-price" aria-label="Precio original ${p.originalPrice}, precio con ${discountPromotion.discountPercent}% de descuento ${discountedPrice}"><del>${p.originalPrice}</del><strong>${discountedPrice}</strong><span>${discountPromotion.discountPercent}% OFF</span></div>` : ''}
+        <a class="m2-pill m2-buy${isDiscounted ? ' m2-buy-discount' : ''}" href="${m.file}" target="_blank" rel="noopener noreferrer" aria-label="Comprar por ${buttonPrice}${isDiscounted ? `, con ${discountPromotion.discountPercent}% de descuento` : ''}; verificá el total final en Ko-fi"><span>Comprar ${buttonPrice}${isDiscounted ? ` · ${discountPromotion.discountPercent}% OFF` : ''}</span></a>
+        ${isDiscounted ? `<a class="m2-pill m2-buy" href="${discountPromotion.payhipLink}" target="_blank" rel="noopener noreferrer" aria-label="Comprar por Payhip con ${discountPromotion.discountPercent}% de descuento"><span>Comprar en Payhip · ${buttonPrice}</span></a>` : ''}
       </div>
       <div class="m2-secure">${shieldIcon} Pago seguro · Descarga al instante y correo con enlace</div>`;
   } else {
